@@ -8,6 +8,53 @@ import { parseArgs } from "node:util";
 
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const sha = /^[0-9a-f]{40}$/;
+const embeddedJson = (data) => JSON.stringify(data).replaceAll("<", "\\u003c");
+
+function fileDiff(repo, commit, path) {
+  try {
+    const bytes = execFileSync("git", ["-C", repo, "--literal-pathspecs", "diff",
+      "--no-renames", "--no-ext-diff", "--no-textconv", "--no-color",
+      `${commit}^1`, commit, "--", path], { maxBuffer: 256 * 1024 });
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch (error) {
+    if (error.code === "ENOBUFS") return "Diff exceeds 256 KiB. Open the commit link to inspect it.";
+    if (error.code === "ERR_ENCODING_INVALID_ENCODED_DATA") return "Non-UTF-8 diff. Open the commit link to inspect it.";
+    throw error;
+  }
+}
+
+async function renderReport(report) {
+  const { preloadPatchDiff } = await import("@pierre/diffs/ssr");
+  const template = readFileSync("automations/pstack-review/report.html", "utf8");
+  const page = template.replace("REPORT_DATA", () => embeddedJson(report));
+  let remaining = 16_000_000 - Buffer.byteLength(page) - 1;
+  if (remaining < 0) throw new Error("Review exceeds the 16 MB page limit. Use --head to review a smaller range.");
+
+  const views = [];
+  for (const [index, { diff }] of report.changes.entries()) {
+    if (!/^@@ -/m.test(diff) || Buffer.byteLength(diff) > remaining) continue;
+    let pair = "";
+    try {
+      for (const diffStyle of ["split", "unified"]) {
+        const { prerenderedHTML } = await preloadPatchDiff({
+          patch: diff,
+          options: {
+            diffStyle, theme: "material-theme-darker", themeType: "dark", disableFileHeader: true, overflow: "wrap",
+            diffIndicators: "classic", lineDiffType: "word", hunkSeparators: "line-info-basic",
+          },
+        });
+        pair += `<template id="diff-${index}-${diffStyle}">${prerenderedHTML}</template>`;
+      }
+    } catch {
+      continue;
+    }
+    const bytes = Buffer.byteLength(pair);
+    if (bytes > remaining) continue;
+    views.push(pair);
+    remaining -= bytes;
+  }
+  return page.replace("<!--DIFF_TEMPLATES-->", () => views.join(""));
+}
 
 function review(repo, { commit: base, subdirectory }, requested) {
   const git = (...args) => new TextDecoder("utf-8", { fatal: true }).decode(
@@ -71,7 +118,8 @@ try {
     execFileSync("git", ["clone", "--quiet", "--bare", "--filter=blob:none", "--single-branch",
       "--branch", "main", "--no-tags", source.repository, temporary]);
   }
-  const report = review(values.repo ?? temporary, source, values.head);
+  const repo = values.repo ?? temporary;
+  const report = review(repo, source, values.head);
   if (values.notes) {
     const notes = read(values.notes);
     for (const change of report.changes) {
@@ -81,8 +129,18 @@ try {
     }
   }
   if (values.html) {
-    const template = readFileSync("automations/pstack-review/report.html", "utf8");
-    console.log(template.replace("REPORT_DATA", () => JSON.stringify(report).replaceAll("<", "\\u003c")));
+    let remaining = 12 * 1024 * 1024;
+    for (const change of report.changes) {
+      const diff = fileDiff(repo, change.commit, `${source.subdirectory}/${change.path}`);
+      const bytes = Buffer.byteLength(embeddedJson(diff));
+      if (bytes <= remaining) {
+        change.diff = diff;
+        remaining -= bytes;
+      } else {
+        change.diff = "Page diff limit reached. Open the commit link to inspect this change.";
+      }
+    }
+    console.log(await renderReport(report));
   } else {
     console.log(JSON.stringify(report, null, 2));
   }

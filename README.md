@@ -102,6 +102,7 @@ The two stable automation names are `pstack-benny-triage` and `pstack-benny-repr
 The metadata and resource validator requires Node.js. The watch-PR scripts require [Bun](https://bun.sh/).
 
 ```bash
+npm ci --ignore-scripts --no-audit --no-fund
 node scripts/validate-plugin.mjs --json
 node --test tests/*.test.mjs
 cd skills/poteto-mode/scripts
