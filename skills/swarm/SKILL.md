@@ -22,7 +22,7 @@ Open a todolist with one entry per phase before launching anything.
 
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Pick the worker model from `swarm workers` in the installed pstack model profiles when present. Otherwise use the configured fast profile. For a model race, name each arm's model up front.
+3. Pick the worker model from `swarm workers` in the installed Yange model profiles when present. Otherwise use the configured fast profile. For a model race, name each arm's model up front.
 4. Give each writer its own writable output under the runtime contract. When a worker verifies or measures commits, name the exact SHAs in its brief. Measurement briefs also name the sample count, what one sample means, and run order. The worker records the SHAs and method in its result.
 
 ## Phase B: Fan out

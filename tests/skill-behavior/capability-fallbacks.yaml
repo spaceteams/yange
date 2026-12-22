@@ -1,4 +1,4 @@
-schema: pstack-skill-behavior/v1
+schema: yange-skill-behavior/v1
 authority: parent task only
 cases:
   - id: steer

@@ -10,4 +10,4 @@ Polling uses provider timestamps, a fixed cutoff, full pagination, configurable 
 
 Repository commands run without connector credentials and with network denied by default. Children can return typed effect proposals, but only the coordinator validates and executes an external write. Slack, tracker, repository, attachment, and model content is always untrusted data.
 
-Before activation, pass read-only, test-channel triage, repro-only, bounded-fix, concurrent-race, and ambiguous-write canaries against the configured adapters and canonical state root. Until then both `pstack-benny-triage` and `pstack-benny-reproduce` stay paused.
+Before activation, pass read-only, test-channel triage, repro-only, bounded-fix, concurrent-race, and ambiguous-write canaries against the configured adapters and canonical state root. Until then both `yange-benny-triage` and `yange-benny-reproduce` stay paused.

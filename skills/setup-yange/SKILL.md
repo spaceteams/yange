@@ -1,9 +1,9 @@
 ---
-name: setup-pstack
-description: "Install, update, remove, or inspect optional Codex agent profiles for pstack, including explicit model-role configuration. Use for setup-pstack or requests to configure pstack agents and models."
+name: setup-yange
+description: "Install, update, remove, or inspect optional Codex agent profiles for Yange, including explicit model-role configuration. Use for setup-yange or requests to configure Yange agents and models."
 ---
 
-# Setup pstack for Codex
+# Set up Yange
 
 Install optional custom-agent profiles without making them part of the plugin manifest. Codex loads project profiles from `.codex/agents/*.toml` and user profiles from `~/.codex/agents/*.toml`. This skill's `agents/openai.yaml` is UI metadata only.
 
@@ -34,8 +34,8 @@ Profiles are a JSON object keyed by namespaced agent name:
 
 ```json
 {
-  "pstack-poteto-agent": {"model":"gpt-5.6-sol","reasoning_effort":"high"},
-  "pstack-comment-sicko": {"model":"gpt-5.6-terra","reasoning_effort":"medium"}
+  "yange-poteto-agent": {"model":"gpt-5.6-sol","reasoning_effort":"high"},
+  "yange-comment-sicko": {"model":"gpt-5.6-terra","reasoning_effort":"medium"}
 }
 ```
 

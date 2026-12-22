@@ -10,9 +10,9 @@ import { validatePlugin } from "../scripts/validate-plugin.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("skill resources resolve from an installed cache-like copy", async (context) => {
-  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "pstack-installed-cache-"));
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "yange-installed-cache-"));
   context.after(() => fs.rm(temporary, { recursive: true, force: true }));
-  const installed = path.join(temporary, "pstack-for-codex", "0.5.0");
+  const installed = path.join(temporary, "yange", "0.5.0");
   await fs.cp(root, installed, {
     recursive: true,
     filter: (source) => !source.split(path.sep).includes(".git"),
@@ -26,7 +26,7 @@ test("skill resources resolve from an installed cache-like copy", async (context
 });
 
 test("a missing installed resource fails with its owning skill", async (context) => {
-  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "pstack-resource-test-"));
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "yange-resource-test-"));
   context.after(() => fs.rm(temporary, { recursive: true, force: true }));
   await fs.cp(root, temporary, {
     recursive: true,

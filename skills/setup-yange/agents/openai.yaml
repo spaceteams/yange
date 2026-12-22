@@ -1,7 +1,7 @@
 interface:
-  display_name: "Setup Pstack for Codex"
+  display_name: "Set up Yange"
   short_description: "Install reversible Codex agent profiles and model policies"
-  default_prompt: "Use $setup-pstack to configure optional pstack Codex agents for this project."
+  default_prompt: "Use $setup-yange to configure optional Yange Codex agents for this project."
 policy:
   products:
     - CODEX

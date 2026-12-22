@@ -1,11 +1,11 @@
 ---
 name: poteto-help
-description: Guides users through pstack setup, prompting, $poteto-mode, and selection of a skill, playbook, or principle. Use only when the user explicitly invokes $poteto-help. Not for requests to do work, even ones that name pstack.
+description: Guides users through Yange setup, prompting, $poteto-mode, and selection of a skill, playbook, or principle. Use only when the user explicitly invokes $poteto-help. Not for requests to do work, even ones that name Yange.
 ---
 
 # Poteto help
 
-Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
+Answer the user's question about Yange, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a Yange run spends real tokens, so let them send the prompt.
 
 A message asking for work routes to the matching workflow under [`poteto-mode`](../poteto-mode/SKILL.md) when explicitly invoked. Help does not expand the user's scope or activate sticky mode.
 
@@ -17,9 +17,9 @@ For a prompt-writing question, read [`references/prompting.md`](references/promp
 
 Read the [README](../../README.md) and [setup guide](../../docs/guide/01-setup.md). Inspect the installed plugin through supported Codex plugin tools or CLI before describing its status. Installation, optional custom profiles, and session activation are separate operations.
 
-[`$setup-pstack`](../setup-pstack/SKILL.md) manages optional Codex custom profiles. It keeps model and reasoning effort separate and validates requested pairs against an observable model list. Missing model evidence means inheritance with an unverified receipt. Smaller panels and a lower validated effort reduce cost. Never invent model entitlement or change configuration merely to answer a help question.
+[`$setup-yange`](../setup-yange/SKILL.md) manages optional Codex custom profiles. It keeps model and reasoning effort separate and validates requested pairs against an observable model list. Missing model evidence means inheritance with an unverified receipt. Smaller panels and a lower validated effort reduce cost. Never invent model entitlement or change configuration merely to answer a help question.
 
-If the user asks about model roles and no owned profile receipt or verified model configuration exists, ask once whether they want to run `$setup-pstack`. Continue with inherited models if they decline. Do not repeat the question in the same help exchange.
+If the user asks about model roles and no owned profile receipt or verified model configuration exists, ask once whether they want to run `$setup-yange`. Continue with inherited models if they decline. Do not repeat the question in the same help exchange.
 
 No formal verification skill in the project means no property is checked past what tests reach. Mention `$create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `$maintain-formal-verification-skill` if the question touches that code.
 
@@ -27,7 +27,7 @@ No formal verification skill in the project means no property is checked past wh
 
 Read [Poteto mode](../poteto-mode/SKILL.md) and [guide page 2](../../docs/guide/02-poteto-mode.md). Start the prompt with `$poteto-mode`, a goal, and a falsifiable acceptance check. The playbook supplies the steps. A skipped step remains visible with its reason.
 
-The activation turn uses the full skill. Later turns stay active only when trusted hooks provide a matching sticky receipt. Without that receipt, report sticky behavior inactive and use the skill for the current turn. `disable $poteto-mode` removes only the current session's state. Optional delegates use `pstack-poteto-agent` or the portable persona under the runtime contract.
+The activation turn uses the full skill. Later turns stay active only when trusted hooks provide a matching sticky receipt. Without that receipt, report sticky behavior inactive and use the skill for the current turn. `disable $poteto-mode` removes only the current session's state. Optional delegates use `yange-poteto-agent` or the portable persona under the runtime contract.
 
 ## Pick a skill
 
@@ -63,13 +63,13 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Vet a performance number before reporting or acting on it | [`$benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`$figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`$show-me-your-work`](../show-me-your-work/SKILL.md) |
-| Pick a model for each role and a reasoning budget | [`$setup-pstack`](../setup-pstack/SKILL.md) |
+| Pick a model for each role and a reasoning budget | [`$setup-yange`](../setup-yange/SKILL.md) |
 | Turn their own working habits into a personal mode skill | [`$automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`$reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`$correct`](../correct/SKILL.md) |
 | Audit existing agent guidance for redundant rules and measure what the remaining prose contributes | [`$no-prose`](../no-prose/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`$make-bot-ui`](../make-bot-ui/SKILL.md) |
-| Find their way around pstack | `$poteto-help` |
+| Find their way around Yange | `$poteto-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
 
@@ -117,7 +117,7 @@ Read [guide page 10](../../docs/guide/10-recipes-and-pitfalls.md) for further re
 
 For prompt wording, use the concise structure in [`references/prompting.md`](references/prompting.md). Use [`references/recipes.md`](references/recipes.md) when the user wants an example for understanding, building, design, review, or unattended work.
 
-## Make pstack my own
+## Make Yange my own
 
 - [`$automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `$poteto-mode`.
 - [`$reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.

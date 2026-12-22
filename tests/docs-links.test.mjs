@@ -77,9 +77,9 @@ async function validateDocumentationLinks(packageRoot) {
 }
 
 test("documentation links and images resolve from an installed copy", async (context) => {
-  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "pstack-docs-installed-"));
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "yange-docs-installed-"));
   context.after(() => fs.rm(temporary, { recursive: true, force: true }));
-  const installed = path.join(temporary, "pstack-for-codex", "0.5.0");
+  const installed = path.join(temporary, "yange", "0.5.0");
   await fs.cp(root, installed, {
     recursive: true,
     filter: (source) => !source.split(path.sep).some((part) => part === ".git" || part === "node_modules"),
@@ -98,7 +98,7 @@ test("guide index includes all ten ordered pages", async () => {
 test("runtime documentation contains no legacy host instructions or unsupported claims", async () => {
   const runtimeDocs = documentation.filter((file) => file === "README.md" || file.startsWith("docs/guide/"));
   const forbidden = [
-    ["legacy plugin command", /(?<![A-Za-z0-9._-])\/(?:add-plugin|setup-pstack|poteto-mode|how|why|arena|swarm|interrogate|loop|automate)(?:\b|\s)/i],
+    ["legacy plugin command", /(?<![A-Za-z0-9._-])\/(?:add-plugin|setup-pstack|setup-yange|poteto-mode|how|why|arena|swarm|interrogate|loop|automate)(?:\b|\s)/i],
     ["legacy configuration path", /(?:~\/|\.)\.cursor\/|\.cursor-plugin\//i],
     ["model picker claim", /\bmodel picker\b/i],
     ["cloud agent claim", /\bcloud[- ]agent\b/i],

@@ -40,9 +40,9 @@ else
 	printf 'warn: no origin default branch; merged evidence is unknown\n' >&2
 fi
 
-prs=$(mktemp "${TMPDIR:-/tmp}/pstack-worktree-prs.XXXXXX")
+prs=$(mktemp "${TMPDIR:-/tmp}/yange-worktree-prs.XXXXXX")
 trap 'rm -f -- "$prs"' EXIT
-if [ "${PSTACK_SKIP_GITHUB:-0}" != "1" ] && command -v gh >/dev/null 2>&1; then
+if [ "${YANGE_SKIP_GITHUB:-0}" != "1" ] && command -v gh >/dev/null 2>&1; then
 	(cd "$repo" && gh pr list --author "@me" --state all --limit 1000 \
 		--json number,state,headRefName) > "$prs" 2>/dev/null || printf '[]\n' > "$prs"
 else

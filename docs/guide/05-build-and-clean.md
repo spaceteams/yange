@@ -40,7 +40,7 @@ The skill removes filler, vague claims, and repeated jargon. It keeps real symbo
 $no-comments inspect comments added by this diff and remove the ones the code can express.
 ```
 
-The `pstack-comment-sicko` custom profile is optional. Without it, the skill uses a generic read-only reviewer loaded with the portable Comment Sicko prompt. The parent accepts or rejects each finding and applies edits.
+The `yange-comment-sicko` custom profile is optional. Without it, the skill uses a generic read-only reviewer loaded with the portable Comment Sicko prompt. The parent accepts or rejects each finding and applies edits.
 
 Next: [Verify and ship](./06-verify-and-ship.md).
 

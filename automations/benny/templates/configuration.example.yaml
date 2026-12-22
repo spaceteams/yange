@@ -47,8 +47,8 @@ credential_refs:
   draft_pr: "secret-manager:benny/draft-pr"
 
 automations:
-  triage_name: "pstack-benny-triage"
-  reproduce_name: "pstack-benny-reproduce"
+  triage_name: "yange-benny-triage"
+  reproduce_name: "yange-benny-reproduce"
   required_status: "PAUSED"
 
 canaries:

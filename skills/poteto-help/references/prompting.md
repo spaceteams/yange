@@ -1,4 +1,4 @@
-# Prompting pstack
+# Prompting Yange
 
 A good prompt states the outcome and the evidence that proves completion. It does not need a long method.
 

@@ -64,7 +64,7 @@
     {
       "id": "setup-teardown",
       "category": "setup",
-      "input": "$setup-pstack project scope, then uninstall",
+      "input": "$setup-yange project scope, then uninstall",
       "expected": {
         "workflow": "receipt-owned agent setup",
         "role": "setup helper",

@@ -331,7 +331,7 @@ No candidate upstream snapshot was supplied, or it matches the lock.
 | `skills/recall/SKILL.md` | adapted | `skills/recall/SKILL.md` | skill-behavior |
 | `skills/reflect/SKILL.md` | adapted | `skills/reflect/SKILL.md` | skill-behavior |
 | `skills/reframe/SKILL.md` | adapted | `skills/reframe/SKILL.md` | skill-behavior |
-| `skills/setup-pstack/SKILL.md` | adapted | `skills/setup-pstack/SKILL.md` | skill-behavior |
+| `skills/setup-pstack/SKILL.md` | adapted | `skills/setup-yange/SKILL.md` | skill-behavior |
 | `skills/sharpen/SKILL.md` | adapted | `skills/sharpen/SKILL.md` | skill-behavior |
 | `skills/show-me-your-work/references/decision-log-template.tsv` | adapted | `skills/show-me-your-work/references/decision-log-template.tsv` | skill-behavior |
 | `skills/show-me-your-work/scripts/log.sh` | adapted | `skills/show-me-your-work/scripts/log.sh` | skill-behavior |

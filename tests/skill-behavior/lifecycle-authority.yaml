@@ -1,4 +1,4 @@
-schema: pstack-skill-behavior/v1
+schema: yange-skill-behavior/v1
 authority: explicit user request controls lifecycle expansion
 cases:
   - id: ordinary-feature

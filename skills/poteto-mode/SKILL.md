@@ -9,13 +9,13 @@ All delegation, lifecycle, isolation, history, connector, and capability behavio
 
 ## Codex session lifecycle
 
-An explicit invocation must appear first after whitespace in the user prompt. Accept `$poteto-mode`, `$pstack-for-codex:poteto-mode`, or a Codex Markdown skill link with either exact label. The link must target a normalized absolute local path ending in `/skills/poteto-mode/SKILL.md`. This explicit invocation applies the complete skill on the activation turn. A trusted bundled hook records only session-scoped activation metadata for later turns. Casual mentions, quoted examples, and the words “poteto mode” do not activate it.
+An explicit invocation must appear first after whitespace in the user prompt. Accept `$poteto-mode`, `$yange:poteto-mode`, or a Codex Markdown skill link with either exact label. The link must target a normalized absolute local path ending in `/skills/poteto-mode/SKILL.md`. This explicit invocation applies the complete skill on the activation turn. A trusted bundled hook records only session-scoped activation metadata for later turns. Casual mentions, quoted examples, and the words “poteto mode” do not activate it.
 
 The exact phrase `disable $poteto-mode` opts the current session out. It removes only that session's state. Session end is advisory because Codex can resume the same session. State expires through the bundled versioned TTL collector instead.
 
 The activation hook adds a `Poteto sticky receipt` context line when it ran successfully. If that receipt is absent, unknown, stale, or reports a mismatch, follow this skill for the current turn and state that cross-turn sticky behavior is inactive because trusted hooks could not be verified. Never infer global or cross-session activation.
 
-Later active turns receive compact developer context from the hook. Compaction and resume use the same stable session state and must not duplicate the mode wrapper. Only the exact `pstack-poteto-agent` custom profile receives hook-provided subagent context. When that profile is unavailable, include `references/poteto-agent-prompt.md` in the generic delegate's task prompt. Generic delegates never inherit Poteto Mode merely because the parent session is active.
+Later active turns receive compact developer context from the hook. Compaction and resume use the same stable session state and must not duplicate the mode wrapper. Only the exact `yange-poteto-agent` custom profile receives hook-provided subagent context. When that profile is unavailable, include `references/poteto-agent-prompt.md` in the generic delegate's task prompt. Generic delegates never inherit Poteto Mode merely because the parent session is active.
 
 ## Non-negotiables
 
@@ -97,9 +97,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-Start each pstack delegate brief with the absolute path to [worker.md](worker.md), followed by the goal and task. The runtime contract owns model setup, delegation authority and retries.
+Start each Yange delegate brief with the absolute path to [worker.md](worker.md), followed by the goal and task. The runtime contract owns model setup, delegation authority and retries.
 
-**Use the exact custom profile `pstack-poteto-agent` for playbook delegates when installed.** Otherwise use a generic delegate and include `references/poteto-agent-prompt.md` in its prompt. Routed workflow skills (`interrogate`, `reflect`, `swarm`) own their role choices. Model and effort remain separate, observable values. Inherit the parent when a configured pair cannot be validated.
+**Use the exact custom profile `yange-poteto-agent` for playbook delegates when installed.** Otherwise use a generic delegate and include `references/poteto-agent-prompt.md` in its prompt. Routed workflow skills (`interrogate`, `reflect`, `swarm`) own their role choices. Model and effort remain separate, observable values. Inherit the parent when a configured pair cannot be validated.
 
 Follow `references/codex-agent-runtime.md` before dispatch. Prove write isolation first. Never hold your turn on one agent's dispatch, steer, or resume while other reports wait. The parent reviews actual results and produces the final summary. Steering, cancellation, retries, partial results, nested work, and unavailable capabilities use the contract's declared paths. A second opinion receives the same brief. A next work item starts with a fresh agent. An existing owner continues only for fixes to its current artifact or a single linear task that fits its context. Do not recycle a completed owner for unrelated queue items.
 

@@ -45,8 +45,8 @@ test("Benny operational pack is Codex-only and dormant", async () => {
   }
   const descriptors = JSON.parse(await fs.readFile(path.join(root, "automations/benny/templates/automations.json"), "utf8"));
   assert.deepEqual(descriptors.map(({ name, status }) => ({ name, status })), [
-    { name: "pstack-benny-triage", status: "PAUSED" },
-    { name: "pstack-benny-reproduce", status: "PAUSED" },
+    { name: "yange-benny-triage", status: "PAUSED" },
+    { name: "yange-benny-reproduce", status: "PAUSED" },
   ]);
 });
 

@@ -7,7 +7,7 @@ import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const enabled = process.env.PSTACK_RUN_INSTALLED_SMOKE === "1";
+const enabled = process.env.YANGE_RUN_INSTALLED_SMOKE === "1";
 
 function codex(args, codexHome, json = true) {
   let output;
@@ -57,13 +57,13 @@ async function filesBelow(target) {
 }
 
 test("clean Codex profile installs, validates, and tears down the complete plugin", { skip: !enabled }, async (context) => {
-  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "pstack-installed-smoke-"));
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "yange-installed-smoke-"));
   context.after(() => fs.rm(temporary, { recursive: true, force: true }));
   const codexHome = path.join(temporary, "codex-home");
   const marketplaceRoot = path.join(temporary, "marketplace");
   const projectRoot = path.join(temporary, "project");
   const userHome = path.join(temporary, "user-home");
-  const pluginSource = path.join(marketplaceRoot, "pstack-for-codex");
+  const pluginSource = path.join(marketplaceRoot, "yange");
   await Promise.all([
     fs.mkdir(codexHome, { recursive: true }),
     fs.mkdir(projectRoot, { recursive: true }),
@@ -74,14 +74,14 @@ test("clean Codex profile installs, validates, and tears down the complete plugi
     filter: (source) => !source.split(path.sep).some((part) => part === ".git" || part === "node_modules"),
   });
   const sourceManifest = JSON.parse(await fs.readFile(path.join(pluginSource, ".codex-plugin/plugin.json"), "utf8"));
-  const pluginId = `${sourceManifest.name}@pstack-for-codex-local`;
+  const pluginId = `${sourceManifest.name}@yange-local`;
 
   const version = codex(["--version"], codexHome, false);
   assert.match(version, /^codex-cli \d+\.\d+\.\d+/);
   context.diagnostic(`installed smoke Codex: ${version}; runtime skill index: unavailable offline; models: unverified/inherited; live connectors: not exercised`);
 
   const market = codex(["plugin", "marketplace", "add", pluginSource, "--json"], codexHome);
-  assert.equal(market.marketplaceName, "pstack-for-codex-local");
+  assert.equal(market.marketplaceName, "yange-local");
   const available = codex(["plugin", "list", "--available", "--json"], codexHome);
   assert.deepEqual(available.available.map((entry) => entry.pluginId), [pluginId]);
   assert.equal(available.available[0].version, sourceManifest.version);
@@ -115,7 +115,7 @@ test("clean Codex profile installs, validates, and tears down the complete plugi
   );
   assert.ok(await pathExists(path.join(installedRoot, "evals/rubrics/behavioral-parity.md")));
 
-  const setup = await import(`${pathToFileURL(path.join(installedRoot, "skills/setup-pstack/scripts/manage-agents.mjs")).href}?smoke=${Date.now()}`);
+  const setup = await import(`${pathToFileURL(path.join(installedRoot, "skills/setup-yange/scripts/manage-agents.mjs")).href}?smoke=${Date.now()}`);
   const projectInstall = await setup.installAgents({ pluginRoot: installedRoot, projectRoot, userHome, scope: "project" });
   assert.equal(projectInstall.files.length, 2);
   assert.equal((await setup.uninstallAgents({ projectRoot, userHome, scope: "project" })).status, "uninstalled");
@@ -126,7 +126,7 @@ test("clean Codex profile installs, validates, and tears down the complete plugi
   const hook = await import(`${pathToFileURL(path.join(installedRoot, "hooks/scripts/poteto-mode-state.mjs")).href}?smoke=${Date.now()}`);
   const status = await import(`${pathToFileURL(path.join(installedRoot, "scripts/poteto-hook-status.mjs")).href}?smoke=${Date.now()}`);
   const pluginData = path.join(temporary, "plugin-data");
-  const input = { hook_event_name: "UserPromptSubmit", session_id: "smoke-a", cwd: projectRoot, prompt: "$poteto-mode verify" };
+  const input = { hook_event_name: "UserPromptSubmit", session_id: "smoke-a", cwd: projectRoot, prompt: "$yange:poteto-mode verify" };
   assert.match((await hook.handleHook(input, { pluginData })).hookSpecificOutput.additionalContext, /sticky receipt/);
   assert.equal((await status.hookStatus({ pluginData, sessionId: "smoke-a", cwd: projectRoot })).status, "active");
   assert.equal(await hook.handleHook({ ...input, session_id: "smoke-b", prompt: "continue" }, { pluginData }), null);
@@ -136,10 +136,10 @@ test("clean Codex profile installs, validates, and tears down the complete plugi
   const removed = codex(["plugin", "remove", pluginId, "--json"], codexHome);
   assert.equal(removed.pluginId, pluginId);
   assert.equal(await pathExists(installedRoot), false);
-  codex(["plugin", "marketplace", "remove", "pstack-for-codex-local", "--json"], codexHome);
+  codex(["plugin", "marketplace", "remove", "yange-local", "--json"], codexHome);
   const after = codex(["plugin", "list", "--available", "--json"], codexHome);
   assert.deepEqual(after, { installed: [], available: [] });
-  assert.deepEqual(await filesBelow(path.join(codexHome, "plugins/cache/pstack-for-codex-local")), []);
-  assert.equal(await pathExists(path.join(projectRoot, ".codex/pstack-for-codex-agent-receipt.json")), false);
-  assert.equal(await pathExists(path.join(userHome, ".codex/pstack-for-codex-agent-receipt.json")), false);
+  assert.deepEqual(await filesBelow(path.join(codexHome, "plugins/cache/yange-local")), []);
+  assert.equal(await pathExists(path.join(projectRoot, ".codex/yange-agent-receipt.json")), false);
+  assert.equal(await pathExists(path.join(userHome, ".codex/yange-agent-receipt.json")), false);
 });

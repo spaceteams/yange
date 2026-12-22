@@ -32,8 +32,8 @@ Use `automations/benny/scripts/reconcile-state.mjs` to validate state behavior. 
 
 Only after the user explicitly authorizes automation creation or update, use the supported Codex automation surface to reconcile exactly two project cron automations by stable name:
 
-- `pstack-benny-triage`
-- `pstack-benny-reproduce`
+- `yange-benny-triage`
+- `yange-benny-reproduce`
 
 Search existing automations by name and stored ID first. Update the existing IDs; never create duplicates. Create or update both as `PAUSED`, with local project execution and the copied prompt files. A separate, later explicit request is required to activate either one. If any blocker remains, keep both paused.
 

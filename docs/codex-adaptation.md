@@ -16,7 +16,7 @@ Invoking `$poteto-mode` applies it to the current turn. Trusted session hooks ca
 
 The hook receipt is the only proof that later-turn activation succeeded. When a stable session identifier, project fingerprint, state file, or trusted receipt is unavailable, the status is `current-turn-only`. Resume and compaction do not change that rule. `disable $poteto-mode` clears matching session state.
 
-The hook configuration matches only `pstack-poteto-agent` for subagent context propagation. A generic agent does not become a Poteto agent by name similarity.
+The hook configuration matches only `yange-poteto-agent` for subagent context propagation. A generic agent does not become a Poteto agent by name similarity.
 
 ## Agent setup and model evidence
 
@@ -24,10 +24,10 @@ The upstream personas became portable prompts plus optional Codex TOML profiles:
 
 | Role | Portable prompt | Optional profile |
 |---|---|---|
-| Poteto implementation | [`poteto-agent-prompt.md`](../skills/poteto-mode/references/poteto-agent-prompt.md) | `pstack-poteto-agent` |
-| Comment review | [`comment-sicko-prompt.md`](../skills/no-comments/references/comment-sicko-prompt.md) | `pstack-comment-sicko` |
+| Poteto implementation | [`poteto-agent-prompt.md`](../skills/poteto-mode/references/poteto-agent-prompt.md) | `yange-poteto-agent` |
+| Comment review | [`comment-sicko-prompt.md`](../skills/no-comments/references/comment-sicko-prompt.md) | `yange-comment-sicko` |
 
-`$setup-pstack` installs profiles at project or user scope. Its receipt records hashes and ownership. Upgrade and uninstall refuse a hash mismatch or duplicate agent name.
+`$setup-yange` installs profiles at project or user scope. Its receipt records hashes and ownership. Upgrade and uninstall refuse a hash mismatch or duplicate agent name.
 
 A configured model is a request, not runtime evidence. Setup validates a `model` and `reasoning_effort` pair only against a supported live model list. When that list is unavailable, the profile inherits the parent and the receipt records `unverified-inheritance`. Runtime reports identify the served model only when a supported surface exposes it.
 
@@ -65,7 +65,7 @@ The adaptation replaces event assumptions with bounded polling. Both jobs use pr
 
 Mutable state lives in one owner-only canonical directory outside all scheduler worktrees. Credentials remain external references. Repository commands run without connector credentials and with network denied by default. Child agents return typed proposals. Only the coordinator performs a validated external write.
 
-Setup can reconcile `pstack-benny-triage` and `pstack-benny-reproduce` only after explicit lifecycle authority. Both remain `PAUSED`. Activation requires a later request and successful read-only, test-channel triage, repro-only, bounded-fix, concurrent-race, and ambiguous-write canaries.
+Setup can reconcile `yange-benny-triage` and `yange-benny-reproduce` only after explicit lifecycle authority. Both remain `PAUSED`. Activation requires a later request and successful read-only, test-channel triage, repro-only, bounded-fix, concurrent-race, and ambiguous-write canaries.
 
 ## Current limits
 

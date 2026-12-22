@@ -52,7 +52,7 @@ function classificationFor(upstreamPath) {
       classification: "replaced",
       derivedPath: ".codex-plugin/plugin.json",
       preservedInvariants: [
-        "pstack-for-codex identity and semantic version remain explicit",
+        "Yange identity and semantic version remain explicit",
         "the complete skill surface remains declared",
         "license and source attribution remain discoverable",
       ],

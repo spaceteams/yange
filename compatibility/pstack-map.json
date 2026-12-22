@@ -19,7 +19,7 @@
       "classification": "replaced",
       "derivedPath": ".codex-plugin/plugin.json",
       "preservedInvariants": [
-        "pstack-for-codex identity and semantic version remain explicit",
+        "Yange identity and semantic version remain explicit",
         "the complete skill surface remains declared",
         "license and source attribution remain discoverable"
       ],
@@ -2108,7 +2108,7 @@
       "upstreamPath": "skills/setup-pstack/SKILL.md",
       "upstreamSha256": "9347e6a17d41c92fd9d57e689c63d81defbd63df18dbcd5e9858ab03de5994ea",
       "classification": "adapted",
-      "derivedPath": "skills/setup-pstack/SKILL.md",
+      "derivedPath": "skills/setup-yange/SKILL.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],

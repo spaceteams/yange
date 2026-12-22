@@ -12,8 +12,8 @@ const scripts = join(root, "skills", "poteto-mode", "scripts");
 test("Codex package identity is consistent", () => {
   const packageJson = JSON.parse(readFileSync(join(scripts, "package.json"), "utf8"));
   const lock = readFileSync(join(scripts, "bun.lock"), "utf8");
-  assert.equal(packageJson.name, "@pstack-for-codex/poteto-mode-tools");
-  assert.match(lock, /"name": "@pstack-for-codex\/poteto-mode-tools"/);
+  assert.equal(packageJson.name, "@yange/poteto-mode-tools");
+  assert.match(lock, /"name": "@yange\/poteto-mode-tools"/);
   assert.doesNotMatch(lock, /@cursor-skill/);
   const checker = readFileSync(join(scripts, "check-plan.mjs"), "utf8");
   assert.doesNotMatch(checker, /grok-4\.6-fast-xhigh|"\/goal"/);
@@ -21,7 +21,7 @@ test("Codex package identity is consistent", () => {
 });
 
 test("missing Bun fails before dependency state is created", async () => {
-  const fixture = mkdtempSync(join(tmpdir(), "pstack-bun-preflight-"));
+  const fixture = mkdtempSync(join(tmpdir(), "yange-bun-preflight-"));
   const emptyPath = join(fixture, "empty-path");
   const packageDir = join(fixture, "scripts");
   mkdirSync(emptyPath);
@@ -43,13 +43,13 @@ test("missing Bun fails before dependency state is created", async () => {
     encoding: "utf8",
   });
   assert.equal(result.status, 23);
-  assert.match(result.stderr, /^Bun is required to run pstack-for-codex tools\./m);
+  assert.match(result.stderr, /^Bun is required to run Yange tools\./m);
   assert.equal(existsSync(join(packageDir, "node_modules")), false);
   rmSync(fixture, { recursive: true, force: true });
 });
 
 test("tool launchers report the same missing Bun preflight", () => {
-  const fixture = mkdtempSync(join(tmpdir(), "pstack-bun-launchers-"));
+  const fixture = mkdtempSync(join(tmpdir(), "yange-bun-launchers-"));
   for (const launcher of [
     join(scripts, "watch-pr", "watch-pr"),
   ]) {
@@ -60,7 +60,7 @@ test("tool launchers report the same missing Bun preflight", () => {
     assert.equal(result.status, 127);
     assert.equal(
       result.stderr,
-      "Bun is required to run pstack-for-codex tools. Install Bun and retry.\n"
+      "Bun is required to run Yange tools. Install Bun and retry.\n"
     );
   }
   assert.deepEqual(execFileSync("find", [fixture, "-mindepth", "1"], { encoding: "utf8" }), "");
@@ -74,14 +74,14 @@ test("worktree audit contains no private transcript lookup or delete command", (
 });
 
 test("worktree audit keeps nested and stale worktrees behind a task-use gate", () => {
-  const fixture = mkdtempSync(join(tmpdir(), "pstack-worktree-audit-"));
+  const fixture = mkdtempSync(join(tmpdir(), "yange-worktree-audit-"));
   const repo = join(fixture, "repo with spaces");
   const nested = join(fixture, "nested", "worktree with spaces");
   mkdirSync(repo, { recursive: true });
   const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" });
   git("init", "--initial-branch=main");
-  git("config", "user.name", "Pstack Test");
-  git("config", "user.email", "pstack@example.invalid");
+  git("config", "user.name", "Yange Test");
+  git("config", "user.email", "yange@example.invalid");
   writeFileSync(join(repo, "tracked.txt"), "baseline\n");
   git("add", "tracked.txt");
   git("commit", "-m", "baseline");
@@ -90,7 +90,7 @@ test("worktree audit keeps nested and stale worktrees behind a task-use gate", (
 
   const script = join(scripts, "worktree-audit.sh");
   const first = execFileSync(script, [repo], {
-    env: { ...process.env, PSTACK_SKIP_GITHUB: "1" },
+    env: { ...process.env, YANGE_SKIP_GITHUB: "1" },
     encoding: "utf8",
   });
   assert.match(first, /LAST_TASK_USE/);
@@ -101,7 +101,7 @@ test("worktree audit keeps nested and stale worktrees behind a task-use gate", (
   rmSync(nested, { recursive: true, force: true });
   const before = git("worktree", "list", "--porcelain");
   const second = execFileSync(script, [repo], {
-    env: { ...process.env, PSTACK_SKIP_GITHUB: "1" },
+    env: { ...process.env, YANGE_SKIP_GITHUB: "1" },
     encoding: "utf8",
   });
   const after = git("worktree", "list", "--porcelain");
@@ -112,7 +112,7 @@ test("worktree audit keeps nested and stale worktrees behind a task-use gate", (
 });
 
 test("decision log rejects a directory target without modifying it", () => {
-  const fixture = mkdtempSync(join(tmpdir(), "pstack-log-boundary-"));
+  const fixture = mkdtempSync(join(tmpdir(), "yange-log-boundary-"));
   const script = join(root, "skills", "show-me-your-work", "scripts", "log.sh");
   const before = execFileSync("find", [fixture, "-maxdepth", "1", "-print"], { encoding: "utf8" });
   const result = spawnSync(script, [fixture, "phase", "decision", "why", "evidence", "result"], { encoding: "utf8" });

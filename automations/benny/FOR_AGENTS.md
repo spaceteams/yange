@@ -17,4 +17,4 @@ Credential values never enter these files, configuration, state, receipts, promp
 
 ## Setup boundary
 
-Use `$setup-benny` for install and capability checks. Do not create or update automations until the user explicitly authorizes that lifecycle. Reconcile existing automation IDs before creating anything, use the stable names `pstack-benny-triage` and `pstack-benny-reproduce`, and leave both `PAUSED`. Activation is a separate operator decision after the six named canaries pass.
+Use `$setup-benny` for install and capability checks. Do not create or update automations until the user explicitly authorizes that lifecycle. Reconcile existing automation IDs before creating anything, use the stable names `yange-benny-triage` and `yange-benny-reproduce`, and leave both `PAUSED`. Activation is a separate operator decision after the six named canaries pass.

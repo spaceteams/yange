@@ -62,7 +62,7 @@ function resolveBunExecutable(env: NodeJS.ProcessEnv): string {
   const probe = runBun(candidate, ["--version"], { env, stdio: "pipe" });
   if (probe.status !== 0) {
     throw new Error(
-      "Bun is required to run pstack-for-codex tools. Install Bun and retry."
+      "Bun is required to run Yange tools. Install Bun and retry."
     );
   }
   return candidate;

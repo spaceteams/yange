@@ -1,8 +1,8 @@
-# The pstack for Codex guide
+# The Yange guide
 
-This guide takes one task from installation through verification. Every pstack skill is explicit-only, so examples use `$skill-name`.
+This guide takes one task from installation through verification. Every Yange skill is explicit-only, so examples use `$skill-name`.
 
-1. [Set up pstack](./01-setup.md).
+1. [Set up Yange](./01-setup.md).
 2. [Route work through `$poteto-mode`](./02-poteto-mode.md).
 3. [Understand the code](./03-understand.md).
 4. [Design the change](./04-design.md).
@@ -23,6 +23,6 @@ The goal and the finish condition matter more than a list of tools. Poteto Mode 
 
 A strong prompt also names relevant evidence, constraints, and the repository or artifact in scope. Use `$poteto-help` for one adapted prompt when you are not sure how to frame the task.
 
-Next: [Set up pstack](./01-setup.md).
+Next: [Set up Yange](./01-setup.md).
 
 For a usage question, invoke [`$poteto-help`](../../skills/poteto-help/SKILL.md). It runs only when explicitly invoked. It reads the relevant guide or skill and gives a prompt without starting the work.

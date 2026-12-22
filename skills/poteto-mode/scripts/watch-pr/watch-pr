@@ -2,7 +2,7 @@
 set -eu
 
 if ! command -v bun >/dev/null 2>&1; then
-  printf 'Bun is required to run pstack-for-codex tools. Install Bun and retry.\n' >&2
+  printf 'Bun is required to run Yange tools. Install Bun and retry.\n' >&2
   exit 127
 fi
 

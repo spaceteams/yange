@@ -4,12 +4,12 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { installAgents, uninstallAgents } from "../skills/setup-pstack/scripts/manage-agents.mjs";
+import { installAgents, uninstallAgents } from "../skills/setup-yange/scripts/manage-agents.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 async function fixture(t) {
-  const temporary = await fs.mkdtemp(path.join(process.env.TMPDIR ?? "/tmp", "pstack-receipt-"));
+  const temporary = await fs.mkdtemp(path.join(process.env.TMPDIR ?? "/tmp", "yange-receipt-"));
   t.after(() => fs.rm(temporary, { recursive: true, force: true }));
   const projectRoot = path.join(temporary, "project");
   const userHome = path.join(temporary, "home");
@@ -43,7 +43,7 @@ test("a locally modified installed profile requires review and remains untouched
 
   await assert.rejects(
     installAgents({ pluginRoot: root, projectRoot, userHome, scope: "project" }),
-    /review required for divergent pstack-owned files.*modified.*run uninstall to preserve changed files/,
+    /review required for divergent Yange-owned files.*modified.*run uninstall to preserve changed files/,
   );
 
   const removed = await uninstallAgents({ projectRoot, userHome, scope: "project" });

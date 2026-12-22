@@ -39,7 +39,7 @@
     ],
     "SubagentStart": [
       {
-        "matcher": "^pstack-poteto-agent$",
+        "matcher": "^yange-poteto-agent$",
         "hooks": [
           {
             "type": "command",

@@ -24,7 +24,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureRoot = path.join(root, "tests/fixtures/hooks");
 
 async function fixture(t) {
-  const pluginData = await fs.mkdtemp(path.join(os.tmpdir(), "pstack-poteto-hooks-"));
+  const pluginData = await fs.mkdtemp(path.join(os.tmpdir(), "yange-poteto-hooks-"));
   t.after(() => fs.rm(pluginData, { recursive: true, force: true }));
   const load = async (name) => JSON.parse(await fs.readFile(path.join(fixtureRoot, name), "utf8"));
   return { pluginData, load };
@@ -34,7 +34,7 @@ test("hook manifest uses current Codex events and exact Poteto matcher", async (
   const manifest = JSON.parse(await fs.readFile(path.join(root, "hooks/hooks.json"), "utf8"));
   assert.deepEqual(Object.keys(manifest.hooks).sort(), ["SessionEnd", "SessionStart", "SubagentStart", "UserPromptSubmit"]);
   assert.equal(manifest.hooks.SessionStart[0].matcher, "resume|compact");
-  assert.equal(manifest.hooks.SubagentStart[0].matcher, "^pstack-poteto-agent$");
+  assert.equal(manifest.hooks.SubagentStart[0].matcher, "^yange-poteto-agent$");
   assert.match(manifest.hooks.UserPromptSubmit[0].hooks[0].command, /\$PLUGIN_ROOT/);
   assert.equal("matcher" in manifest.hooks.UserPromptSubmit[0], false);
 });
@@ -51,17 +51,17 @@ test("only a leading explicit invocation activates and the disable phrase is exa
   assert.equal(classifyPrompt("poteto mode please"), "inactive");
 });
 
-const skillPath = "/Users/baker/.codex/plugins/cache/pstack-for-codex-local/pstack-for-codex/0.2.0/skills/poteto-mode/SKILL.md";
-const linkedInvocation = `[$pstack-for-codex:poteto-mode](${skillPath})`;
+const skillPath = "/Users/baker/.codex/plugins/cache/yange-local/yange/0.2.0/skills/poteto-mode/SKILL.md";
+const linkedInvocation = `[$yange:poteto-mode](${skillPath})`;
 
 test("Codex namespaced and linked skill invocations activate", () => {
   for (const prompt of [
-    "$pstack-for-codex:poteto-mode",
-    "  $pstack-for-codex:poteto-mode continue",
+    "$yange:poteto-mode",
+    "  $yange:poteto-mode continue",
     linkedInvocation,
     `  ${linkedInvocation} fix all and continue with app dev`,
     `[$poteto-mode](${skillPath}) continue`,
-    "[$pstack-for-codex:poteto-mode](/Users/Baker Example/plugins/pstack/skills/poteto-mode/SKILL.md) continue",
+    "[$yange:poteto-mode](/Users/Baker Example/plugins/yange/skills/poteto-mode/SKILL.md) continue",
   ]) assert.equal(classifyPrompt(prompt), "activate", prompt);
 });
 
@@ -70,17 +70,18 @@ test("skill links reject casual, quoted, malformed, and wrong-skill invocations"
     `please ${linkedInvocation}`,
     `> ${linkedInvocation}`,
     `\`${linkedInvocation}\``,
-    `$pstack-for-codex:poteto-mode-extra continue`,
+    `$yange:poteto-mode-extra continue`,
+    "$pstack-for-codex:poteto-mode continue",
     `[$other:poteto-mode](${skillPath})`,
-    `[$pstack-for-codex:other](${skillPath})`,
-    `[$pstack-for-codex:poteto-mode](https://example.com/skills/poteto-mode/SKILL.md)`,
-    `[$pstack-for-codex:poteto-mode](skills/poteto-mode/SKILL.md)`,
-    `[$pstack-for-codex:poteto-mode](/plugins/skills/other/SKILL.md)`,
-    `[$pstack-for-codex:poteto-mode](/plugins/../skills/poteto-mode/SKILL.md)`,
-    `[$pstack-for-codex:poteto-mode](/plugins/skills/poteto-mode/SKILL.md?x=1)`,
-    `[$pstack-for-codex:poteto-mode](/plugins/\n/skills/poteto-mode/SKILL.md)`,
+    `[$yange:other](${skillPath})`,
+    `[$yange:poteto-mode](https://example.com/skills/poteto-mode/SKILL.md)`,
+    `[$yange:poteto-mode](skills/poteto-mode/SKILL.md)`,
+    `[$yange:poteto-mode](/plugins/skills/other/SKILL.md)`,
+    `[$yange:poteto-mode](/plugins/../skills/poteto-mode/SKILL.md)`,
+    `[$yange:poteto-mode](/plugins/skills/poteto-mode/SKILL.md?x=1)`,
+    `[$yange:poteto-mode](/plugins/\n/skills/poteto-mode/SKILL.md)`,
     `${linkedInvocation}suffix`,
-    `disable $pstack-for-codex:poteto-mode`,
+    `disable $yange:poteto-mode`,
     `disable ${linkedInvocation}`,
   ]) assert.equal(classifyPrompt(prompt), "inactive", prompt);
 });
