@@ -4,7 +4,7 @@ Delegation, lifecycle, isolation, history, and capability fallbacks follow `../r
 
 **You own the experiment design. Plan, blind, run, synthesize.**
 
-Evals test how a change affects agent behavior before promoting it: a new skill variant, a structural change, a prompt tweak. The failure mode is the observer effect. An agent that knows it's being evaluated behaves differently, so candidates must run blind.
+Evals measure how a skill, structural, or prompt change affects agent behavior. Match the effort to the decision. Use direct checks for mechanical changes and reserve full evals for changes with uncertain behavior. Candidates must run blind, since knowing they are being evaluated can change their behavior.
 
 **Non-negotiables for blinding:**
 
@@ -14,16 +14,16 @@ Evals test how a change affects agent behavior before promoting it: a new skill 
 - Sanitize directory and slug names. Use project-shaped names a user might pick, not labels like `candidate-1` or `agent-a`.
 - Don't tell the candidate other candidates exist.
 - The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from. Two judge runs with different prompts don't compare, the calibration drifts.
+- Comparing two variants: one judge scores both sets on the same scale, blind to which set each came from. If judging pairwise, use the same rubric and swap A/B order across two passes. Count order flips as ties and check whether winners are simply longer.
 
 **Steps:**
 
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
+1. **Frame and preregister.** Freeze the variants, tasks, checks, exclusion rule, and threshold for promoting the change. Pair each variant with an unchanged control for the same task and model. Include a negative-control task when an edit could trigger on unrelated work. For multi-part edits, test a minimal subset or remove one part at a time to see what contributes. Define deterministic checks first and write 3–6 rubric criteria for anything that requires judgment. Keep the checks and rubric hidden from candidates.
 2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Model and reasoning effort follow the Codex runtime contract.
-5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.
-6. **Verify the chain from supported evidence, not self-report.** Use candidate task history when the supported API exposes it, scoped to the evaluation tasks. Otherwise grade from captured tool receipts, file access evidence, and the produced artifact, and label the reduced observability. Never infer or scrape a private history store.
-7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+3. **Write realistic prompts.** Use the same user-facing prompt across conditions for each task. Pilot the unchanged control once before scaling up to check that the tasks can distinguish improvements from regressions.
+4. **Run isolated candidates** using the **arena** skill's Phase B and the Codex runtime contract for authority, profiles, and reasoning effort. Keep the prompt and model settings fixed across conditions within each comparison. When run-to-run variation could flip the verdict, take at least two independent runs per condition and report the spread. Treat gaps inside the observed variation as inconclusive.
+5. **Grade deterministic checks first.** When the checks leave subjective questions open, use an independent blinded judge through the **arena** skill's Phase C and disclose any unavailable judging capability. Give the judge sanitized artifacts and the subjective rubric.
+6. **Verify what candidates actually read.** Check that each candidate used its assigned guidance and did not read other variants, evaluation history, or other runs. Use supported task history scoped to the evaluation or captured tool receipts, file access evidence, and the artifact. Label gaps in evidence and follow the runtime contract for history access. Report totals over all assigned runs before showing any adherent subset when runs drop out or cross conditions.
+7. **Review every candidate output.** Compare with the checks and judge's findings. Investigate disagreements and include blinded baseline and variant examples when people need to assess prose or judgment directly.
 
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+**Reply** with the variant, checks and rubric, per-candidate notes, judge findings when available, blinded examples when relevant, and a recommendation to promote, trim, or reject the change.

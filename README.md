@@ -67,6 +67,7 @@ The other skills are useful when you want one specific operation:
 | [`$maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | Update and rerun a formal verification skill after the covered code changes. |
 | [`$tdd`](./skills/tdd/SKILL.md) | Reproduce a bug with a failing test before fixing it. |
 | [`$no-comments`](./skills/no-comments/SKILL.md) | Review comments and remove ones that do not earn their place. |
+| [`$no-prose`](./skills/no-prose/SKILL.md) | Audit agent instructions, replace enforceable rules with checks, and measure the value of the remaining prose. |
 | [`$unslop`](./skills/unslop/SKILL.md) | Remove vague or machine-shaped prose. |
 | [`$ketchup`](./skills/ketchup/SKILL.md) | Catch up on what changed, with every waiting decision listed. |
 | [`$ketchup-video`](./skills/ketchup-video/SKILL.md) | Deliver the `$ketchup` catch-up as a short subtitled video when a video tool is available. |
@@ -75,6 +76,8 @@ The other skills are useful when you want one specific operation:
 | [`$make-bot-ui`](./skills/make-bot-ui/SKILL.md) | Build a local UI for an authenticated user-owned webhook. |
 
 Browse the [complete skill directory](./skills/) or read the [pstack guide](./docs/guide/README.md).
+
+Try `$no-prose audit AGENTS.md and .agents/skills for rules our checks already enforce` for a scoped audit.
 
 `$poteto-help` is explicit-only. Invoke it when you need a skill route, a prompt structure, or a copyable prompt. It does not start the suggested work.
 

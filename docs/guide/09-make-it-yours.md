@@ -30,6 +30,10 @@ Use `$technical-writing` for documentation and `$unslop` for the final prose pas
 
 Use `$correct` when the same mistake has at least two examples. Prefer an architecture, type, lint, test, or tool constraint over a prose reminder. Use `$benchmark-checklist` before you preserve or publish a performance number.
 
+## Prune agent-facing guidance
+
+Use [`$no-prose`](../../skills/no-prose/SKILL.md) to audit existing guidance in `AGENTS.md`, project skills, or architecture docs. Ask for an audit to get a list of redundant rules and candidate checks. For an authorized cleanup, verify the checks before removing guidance they replace. Use a blinded comparison from the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) to see whether the remaining prose helps on representative tasks.
+
 ## Keep provenance separate
 
 Do not edit [`upstream.lock.json`](../../upstream.lock.json) to describe a local customization. The lock records the imported source. Put derivative behavior in the compatibility map, tests, and adaptation notes. [UPSTREAM.md](../../UPSTREAM.md) covers refreshes.

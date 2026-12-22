@@ -1,0 +1,8 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Audit agent instructions and verify what to keep."
+  default_prompt: "Use $no-prose to audit AGENTS.md for guidance our checks already enforce."
+policy:
+  allow_implicit_invocation: false
+  products:
+    - CODEX

@@ -86,7 +86,7 @@ test("all playbooks and orchestrated skills cite the runtime contract", async ()
 
   const orchestrated = [
     "architect", "arena", "automate-me", "blast-radius", "create-verification-skill",
-    "figure-it-out", "how", "interrogate", "maintain-verification-skill", "no-comments",
+    "figure-it-out", "how", "interrogate", "maintain-verification-skill", "no-comments", "no-prose",
     "recall", "reflect", "show-me-your-work", "swarm", "why",
   ];
   for (const name of orchestrated) {

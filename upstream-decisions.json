@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+    "path": ".cursor-plugin/plugin.json",
+    "decision": "ported",
+    "reason": "Folded the Cursor version-only change from 0.15.49 to 0.15.50 into the combined 0.6.0 Codex minor release. The Cursor manifest stays absent."
+  },
+  {
+    "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+    "path": "plugin.json",
+    "decision": "ported",
+    "reason": "The generic manifest's 0.15.50 bump maps to the same 0.6.0 Codex release as the Cursor manifest change. The package and Codex manifest use the same local version."
+  },
+  {
+    "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+    "path": "skills/statechart/SKILL.md",
+    "decision": "ported",
+    "reason": "Clarified the shared output-folder rule, Lake scratch use, chart colors, Lean open goals, and handoff. Preserved the offline TLC path, parent authority for installation and network access, and trusted Lean execution inputs."
+  },
+  {
+    "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+    "path": "skills/statechart/references/render.md",
+    "decision": "ported",
+    "reason": "Clarified theme placement inside the SVG root and color precedence. Preserved Yange's Pele 1.9.0 lookup, installation authority, render limits, and Mermaid fallbacks."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": ".cursor-plugin/plugin.json",
+    "decision": "ported",
+    "reason": "Folded the Cursor version-only change from 0.15.50 to 0.15.51 into the 0.6.0 Codex minor release that adds no-prose. The Cursor manifest stays absent."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": "README.md",
+    "decision": "ported",
+    "reason": "Listed the explicit Codex no-prose skill, added a scoped audit example, and updated the installed skill count."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": "docs/guide/09-make-it-yours.md",
+    "decision": "ported",
+    "reason": "Documented audit versus cleanup and linked to the adapted Eval playbook using the existing Codex project skill convention."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": "plugin.json",
+    "decision": "ported",
+    "reason": "The generic manifest's 0.15.51 bump maps to the same 0.6.0 Codex release as the Cursor manifest change. The package and Codex manifest use the same local version."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": "skills/no-prose/SKILL.md",
+    "decision": "ported",
+    "reason": "Added an explicit-only Codex skill for scoped audits, verified enforcement, and blinded prose comparisons. Audit-only runs report findings, edits require task authority, and the skill uses Codex resources and supported evidence."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": "skills/poteto-help/SKILL.md",
+    "decision": "ported",
+    "reason": "Added the advisory no-prose route and distinguished an audit of existing guidance from correct's focus on repeated mistakes."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": "skills/poteto-help/references/recipes.md",
+    "decision": "ported",
+    "reason": "Added separate Codex prompts for the already bundled reframe skill and the newly bundled no-prose audit."
+  },
+  {
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "path": "skills/poteto-mode/playbooks/eval.md",
+    "decision": "ported",
+    "reason": "Adapted preregistration, paired controls, repetitions, deterministic grading, and bias checks. Preserved Codex isolation, model profiles, and supported history and receipt surfaces."
+  }
+]
