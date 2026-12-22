@@ -32,8 +32,8 @@ test("a missing installed resource fails with its owning skill", async (context)
     recursive: true,
     filter: (source) => !source.split(path.sep).includes(".git"),
   });
-  await fs.rm(path.join(temporary, "skills/poteto-mode/worker.md"));
+  await fs.rm(path.join(temporary, "skills/yange-mode/worker.md"));
 
   const report = await validatePlugin(temporary, { probeBun: false });
-  assert.match(report.errors.join("\n"), /poteto-mode.*worker\.md/);
+  assert.match(report.errors.join("\n"), /yange-mode.*worker\.md/);
 });

@@ -2,7 +2,7 @@
 
 Copy these prompts, then replace the nouns and finish conditions with your own.
 
-For more examples, invoke `$poteto-help` and ask for a prompt for your task. The help skill reads its prompt guidance and returns one adapted example without starting the work.
+For more examples, invoke `$yange-help` and ask for a prompt for your task. The help skill reads its prompt guidance and returns one adapted example without starting the work.
 
 ![A robot follows a recipe card while avoiding marked hazards.](./images/recipes.jpg)
 
@@ -37,7 +37,7 @@ Only findings a rerun proves survive. The report lists what each adversary dropp
 ## Fix a bug
 
 ```text
-$poteto-mode reproduce the duplicate retry row, add the narrow regression check, fix the root cause, and verify the real command.
+$yange-mode reproduce the duplicate retry row, add the narrow regression check, fix the root cause, and verify the real command.
 ```
 
 ## Prove a property tests rarely reach
@@ -61,13 +61,13 @@ To watch the catch-up instead, invoke [`$ketchup-video`](../../skills/ketchup-vi
 ## Resume a branch
 
 ```text
-$poteto-mode take over this branch. Read the decision log, verify what is complete, and continue. Do not repeat finished work.
+$yange-mode take over this branch. Read the decision log, verify what is complete, and continue. Do not repeat finished work.
 ```
 
 ## Plan after design
 
 ```text
-$poteto-mode prototype several options for this interface and capture screenshots. Stop for design review. After approval, make a plan of small verifiable pull requests.
+$yange-mode prototype several options for this interface and capture screenshots. Stop for design review. After approval, make a plan of small verifiable pull requests.
 ```
 
 ## Run bounded parallel checks
@@ -85,7 +85,7 @@ $setup-benny inspect the dormant Benny pack and list every activation blocker. D
 ## Avoid these mistakes
 
 - Do not use slash-command syntax. Invoke installed skills as `$skill-name`.
-- Do not assume that Poteto Mode persists. Without a trusted hook receipt, invoke it again on each turn.
+- Do not assume that Yange Mode persists. Without a trusted hook receipt, invoke it again on each turn.
 - Do not send parallel writers into one checkout. Assign exclusive paths or separate worktrees.
 - Do not claim model diversity from a requested profile. Report the served model only when a supported live surface exposes it.
 - Do not treat optional connectors as installed. Detect them and follow the skill's declared fallback.

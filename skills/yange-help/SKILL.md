@@ -1,13 +1,13 @@
 ---
-name: poteto-help
-description: Guides users through Yange setup, prompting, $poteto-mode, and selection of a skill, playbook, or principle. Use only when the user explicitly invokes $poteto-help. Not for requests to do work, even ones that name Yange.
+name: yange-help
+description: Guides users through Yange setup, prompting, $yange-mode, and selection of a skill, playbook, or principle. Use only when the user explicitly invokes $yange-help. Not for requests to do work, even ones that name Yange.
 ---
 
-# Poteto help
+# Yange Help
 
 Answer the user's question about Yange, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a Yange run spends real tokens, so let them send the prompt.
 
-A message asking for work routes to the matching workflow under [`poteto-mode`](../poteto-mode/SKILL.md) when explicitly invoked. Help does not expand the user's scope or activate sticky mode.
+A message asking for work routes to the matching workflow under [`yange-mode`](../yange-mode/SKILL.md) when explicitly invoked. Help does not expand the user's scope or activate sticky mode.
 
 Read the routed skill or guide before answering. Link the local file you read. For public links, use the repository identity from the installed `.codex-plugin/plugin.json`, and verify the page before giving it to the user.
 
@@ -23,19 +23,19 @@ If the user asks about model roles and no owned profile receipt or verified mode
 
 No formal verification skill in the project means no property is checked past what tests reach. Mention `$create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `$maintain-formal-verification-skill` if the question touches that code.
 
-## Start a task with `$poteto-mode`
+## Start a task with `$yange-mode`
 
-Read [Poteto mode](../poteto-mode/SKILL.md) and [guide page 2](../../docs/guide/02-poteto-mode.md). Start the prompt with `$poteto-mode`, a goal, and a falsifiable acceptance check. The playbook supplies the steps. A skipped step remains visible with its reason.
+Read [Yange Mode](../yange-mode/SKILL.md) and [guide page 2](../../docs/guide/02-yange-mode.md). Start the prompt with `$yange-mode`, a goal, and a falsifiable acceptance check. The playbook supplies the steps. A skipped step remains visible with its reason.
 
-The activation turn uses the full skill. Later turns stay active only when trusted hooks provide a matching sticky receipt. Without that receipt, report sticky behavior inactive and use the skill for the current turn. `disable $poteto-mode` removes only the current session's state. Optional delegates use `yange-poteto-agent` or the portable persona under the runtime contract.
+The activation turn uses the full skill. Later turns stay active only when trusted hooks provide a matching sticky receipt. Without that receipt, report sticky behavior inactive and use the skill for the current turn. `disable $yange-mode` removes only the current session's state. Optional delegates use `yange-agent` or the portable persona under the runtime contract.
 
 ## Pick a skill
 
-The default answer is `$poteto-mode`, which runs most of the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.
+The default answer is `$yange-mode`, which runs most of the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.
 
 | The user wants to | Skill |
 |---|---|
-| Do any non-trivial task with rigor | [`$poteto-mode`](../poteto-mode/SKILL.md) |
+| Do any non-trivial task with rigor | [`$yange-mode`](../yange-mode/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`$in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`$sharpen`](../sharpen/SKILL.md) |
 | Know how code works now, or where new code should live | [`$how`](../how/SKILL.md) |
@@ -69,7 +69,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Stop agents from repeating the same mistakes in this repo | [`$correct`](../correct/SKILL.md) |
 | Audit existing agent guidance for redundant rules and measure what the remaining prose contributes | [`$no-prose`](../no-prose/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`$make-bot-ui`](../make-bot-ui/SKILL.md) |
-| Find their way around Yange | `$poteto-help` |
+| Find their way around Yange | `$yange-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
 
@@ -87,7 +87,7 @@ Optional capabilities are detected at runtime. `$deslop` and live-control skills
 
 ## Playbooks and principles
 
-Playbooks are step lists inside `$poteto-mode`, not skills, so they have no slash command. Inside `$poteto-mode`, describing the task picks one, and these phrases name one directly:
+Playbooks are step lists inside `$yange-mode`, not skills, so they have no slash command. Inside `$yange-mode`, describing the task picks one, and these phrases name one directly:
 
 - "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
 - "land the stack" runs Shipping.
@@ -96,11 +96,11 @@ Playbooks are step lists inside `$poteto-mode`, not skills, so they have no slas
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
 
-The Playbooks section of [`poteto-mode`](../poteto-mode/SKILL.md) lists every playbook and when it applies. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
+The Playbooks section of [`yange-mode`](../yange-mode/SKILL.md) lists every playbook and when it applies. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
 
-The Codex collaboration mode remains independent of the plugin. For work that spans phases or stacked PRs, asking `$poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `$architect` settles it in code first.
+The Codex collaboration mode remains independent of the plugin. For work that spans phases or stacked PRs, asking `$yange-mode` for a plan runs the [Multi-phase plan playbook](../yange-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `$architect` settles it in code first.
 
-Principles are one-rule skills that `$poteto-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `$principle-<name>` still loads one on demand. [Guide page 8](../../docs/guide/08-principles.md) lists them.
+Principles are one-rule skills that `$yange-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `$principle-<name>` still loads one on demand. [Guide page 8](../../docs/guide/08-principles.md) lists them.
 
 ## Fix a run that went wrong
 
@@ -119,9 +119,9 @@ For prompt wording, use the concise structure in [`references/prompting.md`](ref
 
 ## Make Yange my own
 
-- [`$automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `$poteto-mode`.
+- [`$automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `$yange-mode`.
 - [`$reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.
-- `$poteto-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.
+- `$yange-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.
 - Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.
 
 [Guide page 9](../../docs/guide/09-make-it-yours.md) covers each of these.

@@ -1,7 +1,7 @@
 interface:
-  display_name: "Poteto help"
+  display_name: "Yange Help"
   short_description: "Find the right Yange workflow"
-  default_prompt: "Use $poteto-help to explain Yange."
+  default_prompt: "Use $yange-help to explain Yange."
 policy:
   allow_implicit_invocation: false
   products:

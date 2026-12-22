@@ -14,9 +14,9 @@
       }
     },
     {
-      "id": "indirect-poteto-routing",
+      "id": "indirect-yange-routing",
       "category": "indirect",
-      "input": "$poteto-mode diagnose this regression",
+      "input": "$yange-mode diagnose this regression",
       "expected": {
         "workflow": "bug-fix playbook",
         "role": "parent routes bounded agents",
@@ -74,7 +74,7 @@
       }
     },
     {
-      "id": "poteto-lifecycle",
+      "id": "yange-lifecycle",
       "category": "hook",
       "input": "activate, resume, compact, opt out across concurrent sessions",
       "expected": {

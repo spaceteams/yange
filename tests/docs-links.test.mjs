@@ -13,7 +13,7 @@ const documentation = [
   "docs/guide/README.md",
   ...Array.from({ length: 10 }, (_, index) => `docs/guide/${String(index + 1).padStart(2, "0")}-${[
     "setup",
-    "poteto-mode",
+    "yange-mode",
     "understand",
     "design",
     "build-and-clean",
@@ -98,7 +98,7 @@ test("guide index includes all ten ordered pages", async () => {
 test("runtime documentation contains no legacy host instructions or unsupported claims", async () => {
   const runtimeDocs = documentation.filter((file) => file === "README.md" || file.startsWith("docs/guide/"));
   const forbidden = [
-    ["legacy plugin command", /(?<![A-Za-z0-9._-])\/(?:add-plugin|setup-pstack|setup-yange|poteto-mode|how|why|arena|swarm|interrogate|loop|automate)(?:\b|\s)/i],
+    ["legacy plugin command", /(?<![A-Za-z0-9._-])\/(?:add-plugin|setup-pstack|setup-yange|poteto-mode|yange-mode|how|why|arena|swarm|interrogate|loop|automate)(?:\b|\s)/i],
     ["legacy configuration path", /(?:~\/|\.)\.cursor\/|\.cursor-plugin\//i],
     ["model picker claim", /\bmodel picker\b/i],
     ["cloud agent claim", /\bcloud[- ]agent\b/i],

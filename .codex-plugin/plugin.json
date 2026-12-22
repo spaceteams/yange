@@ -12,7 +12,7 @@
     "yange",
     "codex",
     "engineering-workflows",
-    "poteto-mode",
+    "yange-mode",
     "principles"
   ],
   "skills": "./skills/",
@@ -29,7 +29,7 @@
       "Review and verify changes"
     ],
     "defaultPrompt": [
-      "Use $poteto-mode for this engineering task.",
+      "Use $yange-mode for this engineering task.",
       "Use $architect to design this change before implementation.",
       "Use $blast-radius to assess what this change could break."
     ]

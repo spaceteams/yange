@@ -7,13 +7,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const scripts = join(root, "skills", "poteto-mode", "scripts");
+const scripts = join(root, "skills", "yange-mode", "scripts");
 
 test("Codex package identity is consistent", () => {
   const packageJson = JSON.parse(readFileSync(join(scripts, "package.json"), "utf8"));
   const lock = readFileSync(join(scripts, "bun.lock"), "utf8");
-  assert.equal(packageJson.name, "@yange/poteto-mode-tools");
-  assert.match(lock, /"name": "@yange\/poteto-mode-tools"/);
+  assert.equal(packageJson.name, "@yange/yange-mode-tools");
+  assert.match(lock, /"name": "@yange\/yange-mode-tools"/);
   assert.doesNotMatch(lock, /@cursor-skill/);
   const checker = readFileSync(join(scripts, "check-plan.mjs"), "utf8");
   assert.doesNotMatch(checker, /grok-4\.6-fast-xhigh|"\/goal"/);

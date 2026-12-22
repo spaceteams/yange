@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 
 export const STATE_SCHEMA = 1;
 export const DEFAULT_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-export const DISABLE_PHRASE = "disable $poteto-mode";
+export const DISABLE_PHRASE = "disable $yange-mode";
 export const CLEANUP_CONCURRENCY = 16;
 
-const ACTIVATION = /^\s*\$(?:yange:)?poteto-mode(?:\s|$)/u;
-const LINKED_ACTIVATION = /^\s*\[\$(?:yange:)?poteto-mode\]\((\/[^()\\\x00-\x1f]+\/skills\/poteto-mode\/SKILL\.md)\)(?:\s|$)/u;
-const DISABLE = /^\s*disable \$poteto-mode[.!]?\s*$/iu;
+const ACTIVATION = /^\s*\$(?:yange:)?yange-mode(?:\s|$)/u;
+const LINKED_ACTIVATION = /^\s*\[\$(?:yange:)?yange-mode\]\((\/[^()\\\x00-\x1f]+\/skills\/yange-mode\/SKILL\.md)\)(?:\s|$)/u;
+const DISABLE = /^\s*disable \$yange-mode[.!]?\s*$/iu;
 const MAX_SESSION_ID_LENGTH = 512;
 
 export function hashValue(value) {
@@ -45,7 +45,7 @@ export function classifyPrompt(prompt) {
 export function statePaths(pluginData, sessionId) {
   const key = sessionKey(sessionId);
   if (!key || typeof pluginData !== "string" || pluginData.length === 0) return null;
-  const root = path.join(pluginData, "poteto-mode");
+  const root = path.join(pluginData, "yange-mode");
   return {
     root,
     state: path.join(root, "sessions", `${key}.json`),
@@ -111,7 +111,7 @@ export async function collectExpired(
   if (typeof pluginData !== "string" || pluginData.length === 0) return;
   const fileSystem = options.fileSystem ?? fs;
   const concurrency = options.concurrency ?? CLEANUP_CONCURRENCY;
-  const root = path.join(pluginData, "poteto-mode");
+  const root = path.join(pluginData, "yange-mode");
   for (const directory of [path.join(root, "sessions"), path.join(root, "receipts")]) {
     let entries;
     try {
@@ -211,7 +211,7 @@ export async function handleHook(input, options = {}) {
     return {
       hookSpecificOutput: {
         hookEventName: "SessionStart",
-        additionalContext: "Poteto Mode remains active for this resumed or compacted session. Apply the $poteto-mode skill. Do not infer authority beyond the user request.",
+        additionalContext: "Yange Mode remains active for this resumed or compacted session. Apply the $yange-mode skill. Do not infer authority beyond the user request.",
       },
     };
   }
@@ -233,7 +233,7 @@ export async function handleHook(input, options = {}) {
     return {
       hookSpecificOutput: {
         hookEventName: "UserPromptSubmit",
-        additionalContext: "Poteto sticky receipt: trusted session hook persisted this mode. The skill supplies the activation-turn behavior.",
+        additionalContext: "Yange sticky receipt: trusted session hook persisted this mode. The skill supplies the activation-turn behavior.",
       },
     };
   }
@@ -248,7 +248,7 @@ export async function handleHook(input, options = {}) {
   return {
     hookSpecificOutput: {
       hookEventName: "UserPromptSubmit",
-      additionalContext: "Poteto Mode is active for this session. Apply the $poteto-mode skill for this turn. Do not infer authority beyond the user request.",
+      additionalContext: "Yange Mode is active for this session. Apply the $yange-mode skill for this turn. Do not infer authority beyond the user request.",
     },
   };
 }

@@ -11,7 +11,7 @@ const forbidden = [
   [/\bCursor(?:'s)?\b/, "legacy host name"],
   [/\bagent-transcripts\b/i, "private transcript contract"],
   [/\bsubagent_type\b|\brun_in_background\b|\bAskQuestion\b/i, "legacy agent/tool schema"],
-  [/(?:^|\s)\/(?:add-plugin|setup-pstack|setup-yange|poteto-mode|how|why|arena|swarm|interrogate|loop|automate)(?:\s|$)/im, "legacy slash command"],
+  [/(?:^|\s)\/(?:add-plugin|setup-pstack|setup-yange|poteto-mode|yange-mode|how|why|arena|swarm|interrogate|loop|automate)(?:\s|$)/im, "legacy slash command"],
   [/SendSlackMessage|cloud_base_branch|cloud-sleeper/i, "legacy external action contract"],
 ];
 

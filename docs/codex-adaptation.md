@@ -8,15 +8,15 @@ The plugin manifest is [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.jso
 
 Installed identities use the plugin namespace. Prompts use the explicit `$skill-name` form. Two long principle identities receive deterministic registered aliases to fit the 64-character namespaced identity limit. No skill is dropped.
 
-The 23 Poteto Mode playbooks remain ordinary Markdown resources under [`skills/poteto-mode/playbooks/`](../skills/poteto-mode/playbooks/). They are not independently registered skills.
+The 23 Yange Mode playbooks remain ordinary Markdown resources under [`skills/yange-mode/playbooks/`](../skills/yange-mode/playbooks/). They are not independently registered skills.
 
 ## Session lifecycle and hook trust
 
-Invoking `$poteto-mode` applies it to the current turn. Trusted session hooks can persist the mode for later turns. State is keyed by a hash of the session and project, stored below plugin data, written atomically, and removed after its time-to-live window.
+Invoking `$yange-mode` applies it to the current turn. Trusted session hooks can persist the mode for later turns. State is keyed by a hash of the session and project, stored below plugin data, written atomically, and removed after its time-to-live window.
 
-The hook receipt is the only proof that later-turn activation succeeded. When a stable session identifier, project fingerprint, state file, or trusted receipt is unavailable, the status is `current-turn-only`. Resume and compaction do not change that rule. `disable $poteto-mode` clears matching session state.
+The hook receipt is the only proof that later-turn activation succeeded. When a stable session identifier, project fingerprint, state file, or trusted receipt is unavailable, the status is `current-turn-only`. Resume and compaction do not change that rule. `disable $yange-mode` clears matching session state.
 
-The hook configuration matches only `yange-poteto-agent` for subagent context propagation. A generic agent does not become a Poteto agent by name similarity.
+The hook configuration matches only `yange-agent` for subagent context propagation. A generic agent does not become a Yange agent by name similarity.
 
 ## Agent setup and model evidence
 
@@ -24,7 +24,7 @@ The upstream personas became portable prompts plus optional Codex TOML profiles:
 
 | Role | Portable prompt | Optional profile |
 |---|---|---|
-| Poteto implementation | [`poteto-agent-prompt.md`](../skills/poteto-mode/references/poteto-agent-prompt.md) | `yange-poteto-agent` |
+| Yange implementation | [`yange-agent-prompt.md`](../skills/yange-mode/references/yange-agent-prompt.md) | `yange-agent` |
 | Comment review | [`comment-sicko-prompt.md`](../skills/no-comments/references/comment-sicko-prompt.md) | `yange-comment-sicko` |
 
 `$setup-yange` installs profiles at project or user scope. Its receipt records hashes and ownership. Upgrade and uninstall refuse a hash mismatch or duplicate agent name.
@@ -53,7 +53,7 @@ Connectors, browser or app control, issue trackers, chat systems, review APIs, m
 
 ## Bun scripts
 
-Plugin discovery and the Node.js tests do not require Bun. The watch-PR programs under [`skills/poteto-mode/scripts/`](../skills/poteto-mode/scripts/) do. Run `bun install --frozen-lockfile`, `bun test --timeout 30000 check-plan.test.ts watch-pr`, and `bun run typecheck` from that directory before releasing changes to those programs.
+Plugin discovery and the Node.js tests do not require Bun. The watch-PR programs under [`skills/yange-mode/scripts/`](../skills/yange-mode/scripts/) do. Run `bun install --frozen-lockfile`, `bun test --timeout 30000 check-plan.test.ts watch-pr`, and `bun run typecheck` from that directory before releasing changes to those programs.
 
 When Bun is unavailable, validation reports the missing capability. A workflow that needs those scripts must use its declared fallback or stop.
 
@@ -71,7 +71,7 @@ Setup can reconcile `yange-benny-triage` and `yange-benny-reproduce` only after 
 
 | Area | Limit | Result |
 |---|---|---|
-| Hook trust | The user or trusted runtime must approve the plugin hook source. | Poteto Mode remains current-turn-only without proof. |
+| Hook trust | The user or trusted runtime must approve the plugin hook source. | Yange Mode remains current-turn-only without proof. |
 | Model identity | A requested profile may not expose the served model. | Reports label the model pair unverified. |
 | Agent capacity | Parallel or nested agents may be unavailable. | The workflow uses its declared fallback and names missing lanes. |
 | Shared checkout | Parallel writers can collide. | Work is isolated or serialized. |

@@ -26,13 +26,13 @@ Use the installed `skill-creator` when available, or ask Codex to follow the rep
 
 Two kinds of skill have their own generators. A skill that must drive your app and prove behavior is a verification skill, so use [`$create-verification-skill`](../../skills/create-verification-skill/SKILL.md) and [`$maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md). A skill that checks a property of your code with a model checker, a proof, or another verifier is a formal verification skill, so use [`$create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) and [`$maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md). [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers both kinds.
 
-Use `$technical-writing` for documentation and `$unslop` for the final prose pass. Use the [authoring-a-skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md) when the change needs a full plan and evaluation.
+Use `$technical-writing` for documentation and `$unslop` for the final prose pass. Use the [authoring-a-skill playbook](../../skills/yange-mode/playbooks/authoring-a-skill.md) when the change needs a full plan and evaluation.
 
 Use `$correct` when the same mistake has at least two examples. Prefer an architecture, type, lint, test, or tool constraint over a prose reminder. Use `$benchmark-checklist` before you preserve or publish a performance number.
 
 ## Prune agent-facing guidance
 
-Use [`$no-prose`](../../skills/no-prose/SKILL.md) to audit existing guidance in `AGENTS.md`, project skills, or architecture docs. Ask for an audit to get a list of redundant rules and candidate checks. For an authorized cleanup, verify the checks before removing guidance they replace. Use a blinded comparison from the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) to see whether the remaining prose helps on representative tasks.
+Use [`$no-prose`](../../skills/no-prose/SKILL.md) to audit existing guidance in `AGENTS.md`, project skills, or architecture docs. Ask for an audit to get a list of redundant rules and candidate checks. For an authorized cleanup, verify the checks before removing guidance they replace. Use a blinded comparison from the [Eval playbook](../../skills/yange-mode/playbooks/eval.md) to see whether the remaining prose helps on representative tasks.
 
 ## Keep provenance separate
 

@@ -34,7 +34,7 @@ Profiles are a JSON object keyed by namespaced agent name:
 
 ```json
 {
-  "yange-poteto-agent": {"model":"gpt-5.6-sol","reasoning_effort":"high"},
+  "yange-agent": {"model":"gpt-5.6-sol","reasoning_effort":"high"},
   "yange-comment-sicko": {"model":"gpt-5.6-terra","reasoning_effort":"medium"}
 }
 ```

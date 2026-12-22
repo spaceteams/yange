@@ -16,52 +16,53 @@ import {
   readActiveState,
   removeStateAndReceipt,
   statePaths,
-} from "../hooks/scripts/poteto-mode-state.mjs";
-import { handleSubagentHook } from "../hooks/scripts/poteto-subagent-context.mjs";
-import { hookStatus } from "../scripts/poteto-hook-status.mjs";
+} from "../hooks/scripts/yange-mode-state.mjs";
+import { handleSubagentHook } from "../hooks/scripts/yange-subagent-context.mjs";
+import { hookStatus } from "../scripts/yange-hook-status.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureRoot = path.join(root, "tests/fixtures/hooks");
 
 async function fixture(t) {
-  const pluginData = await fs.mkdtemp(path.join(os.tmpdir(), "yange-poteto-hooks-"));
+  const pluginData = await fs.mkdtemp(path.join(os.tmpdir(), "yange-mode-hooks-"));
   t.after(() => fs.rm(pluginData, { recursive: true, force: true }));
   const load = async (name) => JSON.parse(await fs.readFile(path.join(fixtureRoot, name), "utf8"));
   return { pluginData, load };
 }
 
-test("hook manifest uses current Codex events and exact Poteto matcher", async () => {
+test("hook manifest uses current Codex events and exact Yange matcher", async () => {
   const manifest = JSON.parse(await fs.readFile(path.join(root, "hooks/hooks.json"), "utf8"));
   assert.deepEqual(Object.keys(manifest.hooks).sort(), ["SessionEnd", "SessionStart", "SubagentStart", "UserPromptSubmit"]);
   assert.equal(manifest.hooks.SessionStart[0].matcher, "resume|compact");
-  assert.equal(manifest.hooks.SubagentStart[0].matcher, "^yange-poteto-agent$");
+  assert.equal(manifest.hooks.SubagentStart[0].matcher, "^yange-agent$");
   assert.match(manifest.hooks.UserPromptSubmit[0].hooks[0].command, /\$PLUGIN_ROOT/);
   assert.equal("matcher" in manifest.hooks.UserPromptSubmit[0], false);
 });
 
 test("only a leading explicit invocation activates and the disable phrase is exact", () => {
-  assert.equal(classifyPrompt("$poteto-mode build it"), "activate");
-  assert.equal(classifyPrompt("  $poteto-mode\ncontinue"), "activate");
-  assert.equal(classifyPrompt("disable $poteto-mode"), "disable");
-  assert.equal(classifyPrompt("Disable $poteto-mode."), "disable");
-  assert.equal(classifyPrompt("disable $poteto-mode now"), "inactive");
-  assert.equal(classifyPrompt("please disable $poteto-mode"), "inactive");
-  assert.equal(classifyPrompt("I mentioned $poteto-mode casually"), "inactive");
-  assert.equal(classifyPrompt("`$poteto-mode` is the invocation"), "inactive");
-  assert.equal(classifyPrompt("poteto mode please"), "inactive");
+  assert.equal(classifyPrompt("$yange-mode build it"), "activate");
+  assert.equal(classifyPrompt("  $yange-mode\ncontinue"), "activate");
+  assert.equal(classifyPrompt("disable $yange-mode"), "disable");
+  assert.equal(classifyPrompt("Disable $yange-mode."), "disable");
+  assert.equal(classifyPrompt("disable $yange-mode now"), "inactive");
+  assert.equal(classifyPrompt("please disable $yange-mode"), "inactive");
+  assert.equal(classifyPrompt("I mentioned $yange-mode casually"), "inactive");
+  assert.equal(classifyPrompt("`$yange-mode` is the invocation"), "inactive");
+  assert.equal(classifyPrompt("yange mode please"), "inactive");
+  assert.equal(classifyPrompt("$yange-help explain mode"), "inactive");
 });
 
-const skillPath = "/Users/baker/.codex/plugins/cache/yange-local/yange/0.2.0/skills/poteto-mode/SKILL.md";
-const linkedInvocation = `[$yange:poteto-mode](${skillPath})`;
+const skillPath = "/Users/baker/.codex/plugins/cache/yange-local/yange/0.2.0/skills/yange-mode/SKILL.md";
+const linkedInvocation = `[$yange:yange-mode](${skillPath})`;
 
 test("Codex namespaced and linked skill invocations activate", () => {
   for (const prompt of [
-    "$yange:poteto-mode",
-    "  $yange:poteto-mode continue",
+    "$yange:yange-mode",
+    "  $yange:yange-mode continue",
     linkedInvocation,
     `  ${linkedInvocation} fix all and continue with app dev`,
-    `[$poteto-mode](${skillPath}) continue`,
-    "[$yange:poteto-mode](/Users/Baker Example/plugins/yange/skills/poteto-mode/SKILL.md) continue",
+    `[$yange-mode](${skillPath}) continue`,
+    "[$yange:yange-mode](/Users/Baker Example/plugins/yange/skills/yange-mode/SKILL.md) continue",
   ]) assert.equal(classifyPrompt(prompt), "activate", prompt);
 });
 
@@ -70,18 +71,21 @@ test("skill links reject casual, quoted, malformed, and wrong-skill invocations"
     `please ${linkedInvocation}`,
     `> ${linkedInvocation}`,
     `\`${linkedInvocation}\``,
-    `$yange:poteto-mode-extra continue`,
-    "$pstack-for-codex:poteto-mode continue",
-    `[$other:poteto-mode](${skillPath})`,
+    `$yange:yange-mode-extra continue`,
+    "$pstack-for-codex:yange-mode continue",
+    "$poteto-mode continue",
+    "$yange:poteto-mode continue",
+    `[$yange:yange-mode](${skillPath.replace("/yange-mode/", "/poteto-mode/")})`,
+    `[$other:yange-mode](${skillPath})`,
     `[$yange:other](${skillPath})`,
-    `[$yange:poteto-mode](https://example.com/skills/poteto-mode/SKILL.md)`,
-    `[$yange:poteto-mode](skills/poteto-mode/SKILL.md)`,
-    `[$yange:poteto-mode](/plugins/skills/other/SKILL.md)`,
-    `[$yange:poteto-mode](/plugins/../skills/poteto-mode/SKILL.md)`,
-    `[$yange:poteto-mode](/plugins/skills/poteto-mode/SKILL.md?x=1)`,
-    `[$yange:poteto-mode](/plugins/\n/skills/poteto-mode/SKILL.md)`,
+    `[$yange:yange-mode](https://example.com/skills/yange-mode/SKILL.md)`,
+    `[$yange:yange-mode](skills/yange-mode/SKILL.md)`,
+    `[$yange:yange-mode](/plugins/skills/other/SKILL.md)`,
+    `[$yange:yange-mode](/plugins/../skills/yange-mode/SKILL.md)`,
+    `[$yange:yange-mode](/plugins/skills/yange-mode/SKILL.md?x=1)`,
+    `[$yange:yange-mode](/plugins/\n/skills/yange-mode/SKILL.md)`,
     `${linkedInvocation}suffix`,
-    `disable $yange:poteto-mode`,
+    `disable $yange:yange-mode`,
     `disable ${linkedInvocation}`,
   ]) assert.equal(classifyPrompt(prompt), "inactive", prompt);
 });
@@ -90,11 +94,11 @@ test("linked activation persists through a later turn and exact opt-out", async 
   const { pluginData, load } = await fixture(t);
   const activation = { ...await load("activate.json"), prompt: `${linkedInvocation} continue` };
   const receipt = await handleHook(activation, { pluginData, now: 1_000 });
-  assert.match(receipt?.hookSpecificOutput.additionalContext ?? "", /Poteto sticky receipt/);
+  assert.match(receipt?.hookSpecificOutput.additionalContext ?? "", /Yange sticky receipt/);
   assert.equal((await hookStatus({ pluginData, sessionId: activation.session_id, cwd: activation.cwd, now: 1_500 })).status, "active");
   const later = await handleHook({ ...activation, prompt: "continue" }, { pluginData, now: 2_000 });
   assert.match(later?.hookSpecificOutput.additionalContext ?? "", /active for this session/);
-  await handleHook({ ...activation, prompt: "disable $poteto-mode" }, { pluginData, now: 3_000 });
+  await handleHook({ ...activation, prompt: "disable $yange-mode" }, { pluginData, now: 3_000 });
   assert.equal(await handleHook({ ...activation, prompt: "continue" }, { pluginData, now: 4_000 }), null);
 });
 
@@ -115,7 +119,7 @@ test("activation is session isolated and later turns survive resume and compacti
     source: "compact",
   }, { pluginData, now: 3_000 });
   assert.match(compactContinuation.hookSpecificOutput.additionalContext, /active for this resumed or compacted session/);
-  assert.equal((compactContinuation.hookSpecificOutput.additionalContext.match(/Poteto Mode/g) ?? []).length, 1);
+  assert.equal((compactContinuation.hookSpecificOutput.additionalContext.match(/Yange Mode/g) ?? []).length, 1);
 
   const resumed = await handleHook({
     ...activation,
@@ -140,7 +144,7 @@ test("concurrent activation writes remain atomic and task-local", async (t) => {
     assert.equal(state.schema, STATE_SCHEMA);
     assert.equal(state.active, true);
   }
-  const files = await fs.readdir(path.join(pluginData, "poteto-mode/sessions"));
+  const files = await fs.readdir(path.join(pluginData, "yange-mode/sessions"));
   assert.equal(files.some((name) => name.endsWith(".tmp")), false);
 });
 
@@ -149,7 +153,7 @@ test("explicit opt-out removes this session and its delegate context", async (t)
   await handleHook(await load("activate.json"), { pluginData, now: 1_000 });
   await handleHook(await load("disable.json"), { pluginData, now: 2_000 });
   assert.equal(await handleHook(await load("later-turn.json"), { pluginData, now: 3_000 }), null);
-  assert.equal(await handleSubagentHook(await load("poteto-subagent.json"), {
+  assert.equal(await handleSubagentHook(await load("yange-subagent.json"), {
     pluginData,
     pluginRoot: root,
     now: 3_000,
@@ -169,14 +173,14 @@ test("opt-out removes authority state before its ancillary receipt and propagate
   assert.deepEqual(removed, ["authority.json", "receipt.json"]);
 });
 
-test("only the exact Poteto delegate receives portable context", async (t) => {
+test("only the exact Yange delegate receives portable context", async (t) => {
   const { pluginData, load } = await fixture(t);
   await handleHook(await load("activate.json"), { pluginData, now: 1_000 });
   const generic = await handleSubagentHook(await load("generic-subagent.json"), { pluginData, pluginRoot: root, now: 2_000 });
   assert.equal(generic, null);
-  const poteto = await handleSubagentHook(await load("poteto-subagent.json"), { pluginData, pluginRoot: root, now: 2_000 });
-  assert.match(poteto.hookSpecificOutput.additionalContext, /Poteto agent prompt/);
-  assert.match(poteto.hookSpecificOutput.additionalContext, /Do not infer write/);
+  const delegate = await handleSubagentHook(await load("yange-subagent.json"), { pluginData, pluginRoot: root, now: 2_000 });
+  assert.match(delegate.hookSpecificOutput.additionalContext, /Yange agent prompt/);
+  assert.match(delegate.hookSpecificOutput.additionalContext, /Do not infer write/);
 });
 
 test("session end is advisory and keeps resumable state", async (t) => {
@@ -197,7 +201,7 @@ test("malformed identifiers fail closed while unusual safe identities are hashed
   await handleHook({ ...activation, session_id: "../../unexpected/new:id" }, { pluginData, now: 1_000 });
   const targets = statePaths(pluginData, "../../unexpected/new:id");
   assert.match(targets.state, /[a-f0-9]{64}\.json$/);
-  assert.equal(path.dirname(targets.state), path.join(pluginData, "poteto-mode/sessions"));
+  assert.equal(path.dirname(targets.state), path.join(pluginData, "yange-mode/sessions"));
   assert.equal((await readActiveState({ pluginData, sessionId: "../../unexpected/new:id", cwd: activation.cwd, now: 2_000 }))?.active, true);
 });
 
@@ -317,9 +321,9 @@ test("inactive and malformed hook input produce no output or state", async (t) =
   const { pluginData, load } = await fixture(t);
   const activation = await load("activate.json");
   const before = process.hrtime.bigint();
-  assert.equal(await handleHook({ ...activation, prompt: "we can discuss poteto mode later" }, { pluginData }), null);
+  assert.equal(await handleHook({ ...activation, prompt: "we can discuss yange mode later" }, { pluginData }), null);
   assert.equal(await handleHook(null, { pluginData }), null);
   const elapsedMs = Number(process.hrtime.bigint() - before) / 1e6;
   assert.ok(elapsedMs < 100, `inactive path took ${elapsedMs.toFixed(2)}ms`);
-  await assert.rejects(fs.stat(path.join(pluginData, "poteto-mode")), { code: "ENOENT" });
+  await assert.rejects(fs.stat(path.join(pluginData, "yange-mode")), { code: "ENOENT" });
 });

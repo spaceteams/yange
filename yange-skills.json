@@ -19,8 +19,6 @@
   "make-bot-ui",
   "no-comments",
   "no-prose",
-  "poteto-help",
-  "poteto-mode",
   "principle-attack-the-premise",
   "principle-boundary-discipline",
   "principle-build-the-lever",
@@ -59,5 +57,7 @@
   "technical-writing",
   "typescript-best-practices",
   "unslop",
-  "why"
+  "why",
+  "yange-help",
+  "yange-mode"
 ]

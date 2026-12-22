@@ -90,7 +90,7 @@ export function ensureDependenciesInstalled(
   );
   const installKeyPath = join(
     nodeModulesDirectory,
-    ".poteto-mode-tools-install-key"
+    ".yange-mode-tools-install-key"
   );
   const installKey = currentInstallKey(scriptsDirectory);
   if (

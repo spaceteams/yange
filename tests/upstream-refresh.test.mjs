@@ -7,12 +7,12 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const checker = path.join(root, "skills/poteto-mode/scripts/check-plan.mjs");
+const checker = path.join(root, "skills/yange-mode/scripts/check-plan.mjs");
 
 test("plan checker accepts inherited or concrete Codex roles and rejects missing roles and stale cadence", async (context) => {
   const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "pstack-plan-refresh-"));
   context.after(() => fs.rm(temporary, { recursive: true, force: true }));
-  const playbook = await fs.readFile(path.join(root, "skills/poteto-mode/playbooks/multi-phase-plan.md"), "utf8");
+  const playbook = await fs.readFile(path.join(root, "skills/yange-mode/playbooks/multi-phase-plan.md"), "utf8");
   const plan = playbook.split("````markdown\n")[1].split("\n````")[0].replace(/<[^>]+>/g, "fixture");
   const fixture = path.join(temporary, "plan.md");
   async function run(content) {

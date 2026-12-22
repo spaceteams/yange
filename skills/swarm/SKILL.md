@@ -5,7 +5,7 @@ description: "Fan out N parallel workers, drain them, and return one report. Use
 
 # Swarm
 
-Delegation and optional capabilities follow `../poteto-mode/references/codex-agent-runtime.md`.
+Delegation and optional capabilities follow `../yange-mode/references/codex-agent-runtime.md`.
 
 If subagents or safe isolation are unavailable, use the declared sequential-parent or partial-result fallback.
 

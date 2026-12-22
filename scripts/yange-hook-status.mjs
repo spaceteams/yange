@@ -4,7 +4,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { DEFAULT_TTL_MS, STATE_SCHEMA, projectFingerprint, readActiveState, statePaths } from "../hooks/scripts/poteto-mode-state.mjs";
+import { DEFAULT_TTL_MS, STATE_SCHEMA, projectFingerprint, readActiveState, statePaths } from "../hooks/scripts/yange-mode-state.mjs";
 
 export async function hookStatus({ pluginData, sessionId, cwd, now = Date.now(), ttlMs = DEFAULT_TTL_MS }) {
   const targets = statePaths(pluginData, sessionId);

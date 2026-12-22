@@ -123,14 +123,14 @@ test("clean Codex profile installs, validates, and tears down the complete plugi
   assert.equal(userInstall.files.length, 2);
   assert.equal((await setup.uninstallAgents({ projectRoot, userHome, scope: "user" })).status, "uninstalled");
 
-  const hook = await import(`${pathToFileURL(path.join(installedRoot, "hooks/scripts/poteto-mode-state.mjs")).href}?smoke=${Date.now()}`);
-  const status = await import(`${pathToFileURL(path.join(installedRoot, "scripts/poteto-hook-status.mjs")).href}?smoke=${Date.now()}`);
+  const hook = await import(`${pathToFileURL(path.join(installedRoot, "hooks/scripts/yange-mode-state.mjs")).href}?smoke=${Date.now()}`);
+  const status = await import(`${pathToFileURL(path.join(installedRoot, "scripts/yange-hook-status.mjs")).href}?smoke=${Date.now()}`);
   const pluginData = path.join(temporary, "plugin-data");
-  const input = { hook_event_name: "UserPromptSubmit", session_id: "smoke-a", cwd: projectRoot, prompt: "$yange:poteto-mode verify" };
+  const input = { hook_event_name: "UserPromptSubmit", session_id: "smoke-a", cwd: projectRoot, prompt: "$yange:yange-mode verify" };
   assert.match((await hook.handleHook(input, { pluginData })).hookSpecificOutput.additionalContext, /sticky receipt/);
   assert.equal((await status.hookStatus({ pluginData, sessionId: "smoke-a", cwd: projectRoot })).status, "active");
   assert.equal(await hook.handleHook({ ...input, session_id: "smoke-b", prompt: "continue" }, { pluginData }), null);
-  await hook.handleHook({ ...input, prompt: "disable $poteto-mode" }, { pluginData });
+  await hook.handleHook({ ...input, prompt: "disable $yange-mode" }, { pluginData });
   assert.equal((await status.hookStatus({ pluginData, sessionId: "smoke-a", cwd: projectRoot })).status, "current-turn-only");
 
   const removed = codex(["plugin", "remove", pluginId, "--json"], codexHome);

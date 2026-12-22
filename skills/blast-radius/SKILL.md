@@ -5,7 +5,7 @@ description: "Find what a change could break somewhere else before it ships, bey
 
 # Blast radius
 
-Delegation and optional capabilities follow `../poteto-mode/references/codex-agent-runtime.md`.
+Delegation and optional capabilities follow `../yange-mode/references/codex-agent-runtime.md`.
 
 Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet.
 

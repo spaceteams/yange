@@ -24,7 +24,7 @@ For uncertain product or interface work, ask for small prototypes or structurall
 
 ## Follow up with short prompts
 
-When the active task is clear, `do it`, `continue`, and `keep going until done` can be complete prompts. Start with `new task` when the subject changes. Invoke `$poteto-mode` again when no trusted session receipt proves that it remains active.
+When the active task is clear, `do it`, `continue`, and `keep going until done` can be complete prompts. Start with `new task` when the subject changes. Invoke `$yange-mode` again when no trusted session receipt proves that it remains active.
 
 ## Before you step away
 

@@ -5,7 +5,7 @@ description: "Vet a perf measurement (limiter, tuning, limits, errors, repeatabi
 
 # Benchmark checklist
 
-Runtime capabilities and authority follow `../poteto-mode/references/codex-agent-runtime.md`.
+Runtime capabilities and authority follow `../yange-mode/references/codex-agent-runtime.md`.
 
 Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. [Explain the Number](../principle-explain-the-number/SKILL.md) says why. Answer each question below with evidence from a run, not from a guess about the code.
 

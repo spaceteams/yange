@@ -22,9 +22,9 @@ test("portable prompt assets replace the legacy top-level personas", async () =>
   await assert.rejects(fs.stat(path.join(root, "agents/poteto-agent.md")), { code: "ENOENT" });
   await assert.rejects(fs.stat(path.join(root, "agents/comment-sicko.md")), { code: "ENOENT" });
 
-  const poteto = await fs.readFile(path.join(root, "skills/poteto-mode/references/poteto-agent-prompt.md"), "utf8");
+  const modePrompt = await fs.readFile(path.join(root, "skills/yange-mode/references/yange-agent-prompt.md"), "utf8");
   const comments = await fs.readFile(path.join(root, "skills/no-comments/references/comment-sicko-prompt.md"), "utf8");
-  assert.match(poteto, /Read the `poteto-mode` skill's `SKILL\.md` in full/);
+  assert.match(modePrompt, /Read the `yange-mode` skill's `SKILL\.md` in full/);
   assert.match(comments, /Yes\.\.\. Ha ha ha\.\.\. Yes!/);
 });
 
@@ -70,11 +70,11 @@ test("an existing differently named file with a Yange agent name is never overwr
   const { projectRoot, userHome } = await fixture(t);
   await fs.mkdir(path.join(userHome, ".codex/agents"), { recursive: true });
   const unrelated = path.join(userHome, ".codex/agents/my-local-agent.toml");
-  await fs.writeFile(unrelated, 'name = "yange-poteto-agent"\ndeveloper_instructions = "mine"\n');
+  await fs.writeFile(unrelated, 'name = "yange-agent"\ndeveloper_instructions = "mine"\n');
 
   await assert.rejects(
     installAgents({ pluginRoot: root, projectRoot, userHome, scope: "project" }),
-    /custom-agent name "yange-poteto-agent" is already owned by/,
+    /custom-agent name "yange-agent" is already owned by/,
   );
   assert.match(await fs.readFile(unrelated, "utf8"), /mine/);
 });
@@ -87,16 +87,16 @@ test("a model pair is rendered only after the observable list validates it", asy
     projectRoot,
     userHome,
     scope: "project",
-    profile: { "yange-poteto-agent": requested },
+    profile: { "yange-agent": requested },
     observableModels: [{ slug: "gpt-5.6-sol", reasoning_efforts: ["high"] }],
   });
   const content = await fs.readFile(
-    path.join(projectRoot, ".codex/agents/yange-poteto-agent.toml"),
+    path.join(projectRoot, ".codex/agents/yange-agent.toml"),
     "utf8",
   );
   assert.match(content, /^model = "gpt-5\.6-sol"$/m);
   assert.match(content, /^model_reasoning_effort = "high"$/m);
-  const policy = result.files.find((file) => file.path.endsWith("yange-poteto-agent.toml")).model_policy;
+  const policy = result.files.find((file) => file.path.endsWith("yange-agent.toml")).model_policy;
   assert.equal(policy.status, "verified-explicit");
   assert.deepEqual(policy.resolved, requested);
 });

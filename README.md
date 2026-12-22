@@ -4,7 +4,7 @@ Yange is Spaceteams' Codex plugin for building and maintaining its own systems. 
 
 Edit skills here and update [Yange's catalog](./yange-skills.json) when adding or retiring one. See [Upstream maintenance](./UPSTREAM.md) for the weekly review and how to port a change.
 
-Use `$poteto-mode` for a substantial engineering task. It selects a playbook, records the work as verifiable steps, and invokes narrower skills when the steps need them. The parent task keeps authority for integration, external writes, commits, pushes, and the final result.
+Use `$yange-mode` for a substantial engineering task. It selects a playbook, records the work as verifiable steps, and invokes narrower skills when the steps need them. The parent task keeps authority for integration, external writes, commits, pushes, and the final result.
 
 ## Install
 
@@ -26,7 +26,7 @@ Codex CLI `0.153.4` does not expose an offline runtime skill-index command. The 
 All skills require explicit invocation. Codex stores their full identities under the `yange` namespace. In a prompt, invoke a skill with its registered `$name`:
 
 ```text
-$poteto-mode add a --json flag to this command. Keep text output byte-identical. Verify both modes.
+$yange-mode add a --json flag to this command. Keep text output byte-identical. Verify both modes.
 ```
 
 Start a new task after installation so Codex reloads the plugin catalog. See [Set up Yange](./docs/guide/01-setup.md) for the complete walkthrough.
@@ -35,7 +35,7 @@ Start a new task after installation so Codex reloads the plugin catalog. See [Se
 
 The skills work without custom agent profiles. Use `$setup-yange` only when you want to install the two optional profiles:
 
-- `yange-poteto-agent` for implementation and orchestration.
+- `yange-agent` for implementation and orchestration.
 - `yange-comment-sicko` for read-only comment review.
 
 Setup writes either project profiles under `.codex/agents/` or user profiles under `~/.codex/agents/`. It records file hashes in a receipt and refuses to overwrite files owned by someone else. An explicit `model` and `reasoning_effort` pair is accepted only when a supported Codex model-list surface proves the pair. Otherwise the profile inherits the parent model and the receipt records that the requested pair is unverified.
@@ -44,10 +44,10 @@ Read [Agent setup and model evidence](./docs/codex-adaptation.md#agent-setup-and
 
 ## Use the skills
 
-`$poteto-mode` is the main entry point:
+`$yange-mode` is the main entry point:
 
 ```text
-$poteto-mode this retry path creates duplicate rows. Reproduce it first, fix the root cause, and verify the real behavior.
+$yange-mode this retry path creates duplicate rows. Reproduce it first, fix the root cause, and verify the real behavior.
 ```
 
 The other skills are useful when you want one specific operation:
@@ -79,7 +79,7 @@ Browse the [complete skill directory](./skills/) or read the [Yange guide](./doc
 
 Try `$no-prose audit AGENTS.md and .agents/skills for rules our checks already enforce` for a scoped audit.
 
-`$poteto-help` is explicit-only. Invoke it when you need a skill route, a prompt structure, or a copyable prompt. It does not start the suggested work.
+`$yange-help` is explicit-only. Invoke it when you need a skill route, a prompt structure, or a copyable prompt. It does not start the suggested work.
 
 ## Runtime boundaries
 
@@ -87,7 +87,7 @@ Codex agents may share one filesystem. Read-only work can share a checkout. Para
 
 The active user request is the authority boundary. A child cannot add an external write, destination, credential, repository, or lifecycle object. Goals, heartbeats, scheduled tasks, monitors, and separate user-owned tasks are created only when the user requests that lifecycle or gives an equivalent terminal condition such as an overnight run.
 
-Hooks can keep Poteto Mode active across later turns only after Codex trusts the plugin hook source. Without trusted hook evidence, `$poteto-mode` still works for the current turn and reports `current-turn-only`. Say `disable $poteto-mode` to clear the session state.
+Hooks can keep Yange Mode active across later turns only after Codex trusts the plugin hook source. Without trusted hook evidence, `$yange-mode` still works for the current turn and reports `current-turn-only`. Say `disable $yange-mode` to clear the session state.
 
 Optional connectors and control tools are detected at run time. A missing capability triggers the fallback declared by the skill. Work stops when that capability is required for correctness or credential isolation.
 
@@ -105,7 +105,7 @@ The metadata and resource validator requires Node.js. The watch-PR scripts requi
 npm ci --ignore-scripts --no-audit --no-fund
 node scripts/validate-plugin.mjs --json
 node --test tests/*.test.mjs
-cd skills/poteto-mode/scripts
+cd skills/yange-mode/scripts
 bun install --frozen-lockfile
 bun test --timeout 30000 check-plan.test.ts watch-pr
 bun run typecheck

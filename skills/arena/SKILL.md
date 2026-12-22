@@ -5,7 +5,7 @@ description: "Spawn N parallel candidates at the same task, pick a base, graft t
 
 # Arena
 
-Delegation and optional capabilities follow `../poteto-mode/references/codex-agent-runtime.md`.
+Delegation and optional capabilities follow `../yange-mode/references/codex-agent-runtime.md`.
 
 Fan out N parallel attempts at the same task. Read every candidate end to end. Pick the strongest as the base. Graft the best ideas from the others into it. Verify the synthesized result.
 

@@ -67,9 +67,9 @@
       "upstreamPath": "agents/poteto-agent.md",
       "upstreamSha256": "369065b46c217a5898cb1a400652c3399449252f4d5dbf8937eb8d4922d3cf6b",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/references/poteto-agent-prompt.md",
+      "derivedPath": "skills/yange-mode/references/yange-agent-prompt.md",
       "preservedInvariants": [
-        "the Poteto persona remains scoped to Poteto work"
+        "the Yange agent remains scoped to Yange Mode work"
       ],
       "validations": [
         "agent-template",
@@ -283,7 +283,7 @@
       "upstreamPath": "docs/guide/02-poteto-mode.md",
       "upstreamSha256": "264e3127a8fdfa6e3e2ac64645ae81e4f5fb8a3e6f00d5f98f7ffc528c8da8ff",
       "classification": "adapted",
-      "derivedPath": "docs/guide/02-poteto-mode.md",
+      "derivedPath": "docs/guide/02-yange-mode.md",
       "preservedInvariants": [
         "the guide topic remains covered with verified Codex instructions"
       ],
@@ -939,7 +939,7 @@
       "upstreamPath": "skills/poteto-help/references/prompting.md",
       "upstreamSha256": "463f450c44a60afd001a2f69fdf8a5dea174351f339369b12ec3c41515e564d3",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-help/references/prompting.md",
+      "derivedPath": "skills/yange-help/references/prompting.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -956,7 +956,7 @@
       "upstreamPath": "skills/poteto-help/references/recipes.md",
       "upstreamSha256": "5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-help/references/recipes.md",
+      "derivedPath": "skills/yange-help/references/recipes.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -972,7 +972,7 @@
     {
       "upstreamPath": "skills/poteto-help/SKILL.md",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-help/SKILL.md",
+      "derivedPath": "skills/yange-help/SKILL.md",
       "preservedInvariants": [
         "the new skill remains Codex-native and explicit-only without expanded authority"
       ],
@@ -991,7 +991,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/authoring-a-skill.md",
       "upstreamSha256": "f6a13a445c360b48d6cd72780ac01955f45b82826476efe0e67c7559329407aa",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/authoring-a-skill.md",
+      "derivedPath": "skills/yange-mode/playbooks/authoring-a-skill.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1008,7 +1008,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/autonomous-run.md",
       "upstreamSha256": "613c7b3079779ecfa27e1fb41a082711b5a1207e720b87f75c3aaa9b25aac480",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/autonomous-run.md",
+      "derivedPath": "skills/yange-mode/playbooks/autonomous-run.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1025,7 +1025,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/autopilot-full.md",
       "upstreamSha256": "2a8856b7e11590f6faba87c11520e0a20f46c78dbfdaac5eceab48ea308bf787",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/autopilot-full.md",
+      "derivedPath": "skills/yange-mode/playbooks/autopilot-full.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1042,7 +1042,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/autopilot-stack.md",
       "upstreamSha256": "3dc6961df12a74a917571c21de482b42939b728cb4879d1852c51fd9fbabd152",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/autopilot-stack.md",
+      "derivedPath": "skills/yange-mode/playbooks/autopilot-stack.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1059,7 +1059,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/babysit.md",
       "upstreamSha256": "06fed1fa997c8899d7365fb0f21c0177084fcb8d0561841d2eca753660f63a85",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/babysit.md",
+      "derivedPath": "skills/yange-mode/playbooks/babysit.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1076,7 +1076,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/bug-fix.md",
       "upstreamSha256": "eef68686ea0128d36979c39ce88f5cd5c248eb4e58f1ca3229692b9902961170",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/bug-fix.md",
+      "derivedPath": "skills/yange-mode/playbooks/bug-fix.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1093,7 +1093,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/eval.md",
       "upstreamSha256": "369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/eval.md",
+      "derivedPath": "skills/yange-mode/playbooks/eval.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1110,7 +1110,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/feature.md",
       "upstreamSha256": "beb7b527049eab12052deac8a32e6ee7f6cf26e7ebffb3c3f5d6cead1ec7df7e",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/feature.md",
+      "derivedPath": "skills/yange-mode/playbooks/feature.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1127,7 +1127,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/hillclimb.md",
       "upstreamSha256": "a1d71e026d648991646533539939641f33508d5a02340f5041482ddd58116216",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/hillclimb.md",
+      "derivedPath": "skills/yange-mode/playbooks/hillclimb.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1144,7 +1144,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/investigation.md",
       "upstreamSha256": "1009fdb6596a9c06cb93e224ec86bfb60226f2c603474c968a4f2c2983e96a69",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/investigation.md",
+      "derivedPath": "skills/yange-mode/playbooks/investigation.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1161,7 +1161,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/multi-phase-plan.md",
       "upstreamSha256": "98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/multi-phase-plan.md",
+      "derivedPath": "skills/yange-mode/playbooks/multi-phase-plan.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1178,7 +1178,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/opening-a-pr.md",
       "upstreamSha256": "a14cf04833cd6a3eb899fb8814759c937294d0faa3da1ef09d568f45002026b4",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "derivedPath": "skills/yange-mode/playbooks/opening-a-pr.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1195,7 +1195,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/pause-safely.md",
       "upstreamSha256": "77968cfe5f4a71a8cd33e0ae8ffcdbd88dd693a212c240457773e6c40c96c21d",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/pause-safely.md",
+      "derivedPath": "skills/yange-mode/playbooks/pause-safely.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1212,7 +1212,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/perf-issue.md",
       "upstreamSha256": "0eb3130e34798cdc0971eb1b3582856cb81023ccab0abeb64301458660be15a1",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/perf-issue.md",
+      "derivedPath": "skills/yange-mode/playbooks/perf-issue.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1229,7 +1229,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/prototype.md",
       "upstreamSha256": "7aa1f52c691c3d46d5afc527b23f90977fce869ce33573c73c81a4c7f0cde962",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/prototype.md",
+      "derivedPath": "skills/yange-mode/playbooks/prototype.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1246,7 +1246,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/refactoring.md",
       "upstreamSha256": "f11ff3c3ff0ea09d3ce2db0a3c11be3a3c11c279c04b83324723d0e0f984755b",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/refactoring.md",
+      "derivedPath": "skills/yange-mode/playbooks/refactoring.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1263,7 +1263,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/runtime-forensics.md",
       "upstreamSha256": "79634d9bbc1a6fef3fa5c852c1c723d525f7fab45568e9637121e4afc058405f",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/runtime-forensics.md",
+      "derivedPath": "skills/yange-mode/playbooks/runtime-forensics.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1280,7 +1280,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/session-pickup.md",
       "upstreamSha256": "15a6b61eeb89e2dd66ab8254f7c6807694a06eb103342983a7620f10c942ecf9",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/session-pickup.md",
+      "derivedPath": "skills/yange-mode/playbooks/session-pickup.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1297,7 +1297,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/shipping.md",
       "upstreamSha256": "486a6211859eeacfc9a85c7a9d2632b7dddecad189a6b2551212ef274ef1d85c",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/shipping.md",
+      "derivedPath": "skills/yange-mode/playbooks/shipping.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1314,7 +1314,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/trace-forensics.md",
       "upstreamSha256": "a2d5e20b544835755407b9bdd945e2b595d2e5f826b44c438cbadf92e7efd797",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/trace-forensics.md",
+      "derivedPath": "skills/yange-mode/playbooks/trace-forensics.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1331,7 +1331,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/visual-parity.md",
       "upstreamSha256": "950ca51999a6454c98eee6bcbc3d1bbe501a4e3a5d5439b6f6ddc378991b256c",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/visual-parity.md",
+      "derivedPath": "skills/yange-mode/playbooks/visual-parity.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1348,7 +1348,7 @@
       "upstreamPath": "skills/poteto-mode/playbooks/worktree-cleanup.md",
       "upstreamSha256": "2d4d3dcc9e4ddff4770c5f2a254c7915e6bbed968861cfa0c3c45bd04f99b3a5",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/playbooks/worktree-cleanup.md",
+      "derivedPath": "skills/yange-mode/playbooks/worktree-cleanup.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1365,7 +1365,7 @@
       "upstreamPath": "skills/poteto-mode/references/bugbot-triage.md",
       "upstreamSha256": "b2d146c770d8d3593e1ef3d77b668039b8e1f78093ea1a86f1d45d7f99614309",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/references/bugbot-triage.md",
+      "derivedPath": "skills/yange-mode/references/bugbot-triage.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1382,7 +1382,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/bootstrap.ts",
       "upstreamSha256": "ccd2ed08fd9da9d0d942e5f2491cfc74bb92d8a08fa51755e0da1ac8de287361",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/bootstrap.ts",
+      "derivedPath": "skills/yange-mode/scripts/bootstrap.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1394,7 +1394,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/bun.lock",
       "upstreamSha256": "667d9cf7222e9aae3fa42a4be383e657784216e9df115da02227fbc5ac7bbe46",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/bun.lock",
+      "derivedPath": "skills/yange-mode/scripts/bun.lock",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1406,7 +1406,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/package.json",
       "upstreamSha256": "0b7aa62edc524bf9d3f735b17f10ab7fea22797b80b7edc4a91620a570332d13",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/package.json",
+      "derivedPath": "skills/yange-mode/scripts/package.json",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1423,7 +1423,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/cli.test.ts",
       "upstreamSha256": "a35592b4c6da96caf8d47987e9cd503fab6c7774ab87d11a43f24b4b5df2a9d1",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/cli.test.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/cli.test.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1435,7 +1435,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/cli.ts",
       "upstreamSha256": "89c08863089181a232be782c4b2ed90a1552f44aeecb0dcb7aac2c623620e680",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/cli.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/cli.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1447,7 +1447,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts",
       "upstreamSha256": "cf0c5ee61b4a73444c1b775cfb6c81a40d312e055dd21a1f5eae6276e54de13f",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/fakes.test-helper.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1464,7 +1464,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/github.test.ts",
       "upstreamSha256": "9d9f644388f3516364d47f5eb96c1f977dd6f560bd6005b660d90d3b367cf4b9",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/github.test.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/github.test.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1481,7 +1481,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/github.ts",
       "upstreamSha256": "7ba193190d488c8ce0982c85234ebea026e9a595703e99a3c3df0fcd640ddd18",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/github.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/github.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1498,7 +1498,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/policy.test.ts",
       "upstreamSha256": "7ee38c20ed605f4a255f1f78e5a4be56b3563fcd8d3d65cfeea58d44c3f58d53",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/policy.test.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/policy.test.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1515,7 +1515,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/policy.ts",
       "upstreamSha256": "2d4823aeea788acab258ec60eb52e7b9e3a23a6649850af128d6ada5c33d7778",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/policy.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/policy.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1532,7 +1532,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/render.ts",
       "upstreamSha256": "2b709e86628d5b8fdb61f860e60ababc342b0626c67576305442cf548283a604",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/render.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/render.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1544,7 +1544,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/tsconfig.json",
       "upstreamSha256": "1ecccc72320b086c63ce3f73c959896fd747363e63553b3b1136296ea4069e45",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/tsconfig.json",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/tsconfig.json",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1556,7 +1556,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/types.compile.ts",
       "upstreamSha256": "621af4c9a664fbf699a9737efccdc248abb416df8819c9dc5f824beae2b9b1d6",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/types.compile.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/types.compile.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1568,7 +1568,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/types.ts",
       "upstreamSha256": "daa66c56220bae084c18cc6d3b0a2c66c0e72206d298e40973b44ee085ce16d2",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/types.ts",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/types.ts",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1585,7 +1585,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/watch-pr/watch-pr",
       "upstreamSha256": "d955603be6cc0e8b8ffcec722f635192b2261410b1f2929abea94480e47eb5d4",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/watch-pr/watch-pr",
+      "derivedPath": "skills/yange-mode/scripts/watch-pr/watch-pr",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1597,7 +1597,7 @@
       "upstreamPath": "skills/poteto-mode/scripts/worktree-audit.sh",
       "upstreamSha256": "06be04b38346ded24ce761d373726f98cd9b9737f20ec98214e88b5f08f521b8",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/scripts/worktree-audit.sh",
+      "derivedPath": "skills/yange-mode/scripts/worktree-audit.sh",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1614,7 +1614,7 @@
       "upstreamPath": "skills/poteto-mode/SKILL.md",
       "upstreamSha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/SKILL.md",
+      "derivedPath": "skills/yange-mode/SKILL.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],
@@ -1631,7 +1631,7 @@
       "upstreamPath": "skills/poteto-mode/worker.md",
       "upstreamSha256": "d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8",
       "classification": "adapted",
-      "derivedPath": "skills/poteto-mode/worker.md",
+      "derivedPath": "skills/yange-mode/worker.md",
       "preservedInvariants": [
         "the skill or supporting resource preserves its user-visible purpose"
       ],

@@ -8,14 +8,14 @@ import { fileURLToPath } from "node:url";
 
 const ROLE_SPECS = [
   {
-    name: "yange-poteto-agent",
-    template: "templates/codex-agents/yange-poteto-agent.toml",
-    prompt: "skills/poteto-mode/references/poteto-agent-prompt.md",
+    name: "yange-agent",
+    template: "templates/codex-agents/yange-agent.toml",
+    prompt: "skills/yange-mode/references/yange-agent-prompt.md",
     capability: {
       sandbox: "inherited-unverified-at-setup",
       writable_scope: "parent-request-only",
       connectors: "inherited-parent-authority",
-      skills: ["poteto-mode"],
+      skills: ["yange-mode"],
       fallback: "generic-agent-with-portable-prompt-or-sequential-parent",
     },
   },

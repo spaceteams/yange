@@ -60,8 +60,8 @@ Tests check the cases someone thought to write. For code with concurrency, retri
 
 Both generators write a project-local skill under `.agents/skills/`. Review it before any commit or pull request.
 
-Next: [Route work through `$poteto-mode`](./02-poteto-mode.md).
+Next: [Route work through `$yange-mode`](./02-yange-mode.md).
 
 For a requested reasoning budget, setup offers unlimited (`max`), large (`xhigh`), medium (`high`), and small (`medium`). It validates each model and effort separately. A written profile does not prove which model served a later agent.
 
-The plugin does not require custom profiles. With no verified profile, roles inherit the parent model. Invoke `$poteto-help` if you want help selecting a budget or deciding whether profile setup is useful.
+The plugin does not require custom profiles. With no verified profile, roles inherit the parent model. Invoke `$yange-help` if you want help selecting a budget or deciding whether profile setup is useful.

@@ -1,13 +1,13 @@
 # Build and clean the change
 
-Poteto Mode has playbooks for bug fixes, features, refactors, performance work, prototypes, runtime forensics, traces, visual parity, and metric improvement.
+Yange Mode has playbooks for bug fixes, features, refactors, performance work, prototypes, runtime forensics, traces, visual parity, and metric improvement.
 
 ## Preserve the user contract
 
 Name the behavior that must change and the behavior that must remain:
 
 ```text
-$poteto-mode add JSON output to the status command. Keep existing text output byte-identical. Test both.
+$yange-mode add JSON output to the status command. Keep existing text output byte-identical. Test both.
 ```
 
 The parent task owns the integrated diff. A child owns only the files and operations named in its brief.
