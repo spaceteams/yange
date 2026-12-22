@@ -1,6 +1,3 @@
-> [!IMPORTANT]
-> **已冻结归档（2026-12-18）**：本仓库（62 技能拆分版 `pstack-for-codex`）已停止维护并归档，统一替换为 `agent-home/skills/pstack` 单技能版本（源自 `ninehills/skills/tree/main/pstack`），配套原理拆解手册见 `agent-home/docs/pstack-guide/`。
-
 # pstack for Codex
 
 `pstack-for-codex` is a Codex-native derivative of [pstack](https://github.com/cursor/plugins/tree/main/pstack). It packages deliberate engineering workflows as 60 explicit-only skills and 23 Poteto Mode playbooks.
