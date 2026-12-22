@@ -1,19 +1,21 @@
-# pstack for Codex
+# Yange
 
-`pstack-for-codex` is a Codex-native derivative of [pstack](https://github.com/cursor/plugins/tree/main/pstack). It packages deliberate engineering workflows as 60 explicit-only skills and 23 Poteto Mode playbooks.
+Yange is Spaceteams' collection of Codex skills and engineering workflows. It builds on [pstack for Codex](https://github.com/Aqua-123/pstack-for-codex) and carries selected changes from [pstack](https://github.com/cursor/plugins/tree/main/pstack). The plugin ID stays `pstack-for-codex` so existing prompts keep working.
+
+Edit skills here and update [Yange's catalog](./yange-skills.json) when adding or retiring one. See [Upstream maintenance](./UPSTREAM.md) for the weekly review and how to port a change.
 
 Use `$poteto-mode` for a substantial engineering task. It selects a playbook, records the work as verifiable steps, and invokes narrower skills when the steps need them. The parent task keeps authority for integration, external writes, commits, pushes, and the final result.
 
 ## Install
 
-This public repository is a Codex marketplace. Install it directly from GitHub:
+This repository is a Codex marketplace. Install it directly from GitHub:
 
 ```bash
-codex plugin marketplace add Aqua-123/pstack-for-codex
+codex plugin marketplace add spaceteams/yange
 codex plugin add pstack-for-codex@pstack-for-codex-local
 ```
 
-For a local checkout, replace `Aqua-123/pstack-for-codex` with its absolute path. Confirm the installed plugin:
+For a local checkout, replace `spaceteams/yange` with its absolute path. Confirm the installed plugin:
 
 ```bash
 codex plugin list --json
@@ -21,7 +23,7 @@ codex plugin list --json
 
 Codex CLI `0.153.4` does not expose an offline runtime skill-index command. The release suite validates the skill catalog from the installed artifact; start a new task to exercise prompt-time skill discovery.
 
-All 60 skills require explicit invocation. Codex stores their full identities under the `pstack-for-codex` namespace. In a prompt, invoke a skill with its registered `$name`:
+All skills require explicit invocation. Codex stores their full identities under the `pstack-for-codex` namespace. In a prompt, invoke a skill with its registered `$name`:
 
 ```text
 $poteto-mode add a --json flag to this command. Keep text output byte-identical. Verify both modes.
@@ -138,7 +140,7 @@ The pstack 0.15.49 refresh adds `$reframe` and Lean 4 proof charts to `$statecha
 
 This repository contains only the modified Codex version. It does not publish a raw upstream branch or snapshot commit, and the delivered checkout does not keep an upstream remote.
 
-[NOTICE](./NOTICE), [`upstream.lock.json`](./upstream.lock.json), and the [compatibility map](./compatibility/pstack-map.json) record the source commit, license, file hashes, and migration status. [UPSTREAM.md](./UPSTREAM.md) explains how maintainers refresh that evidence through a temporary local source checkout.
+[NOTICE](./NOTICE), [`upstream.lock.json`](./upstream.lock.json), and the [compatibility map](./compatibility/pstack-map.json) record the source commit, license, file hashes, and migration status. [UPSTREAM.md](./UPSTREAM.md) explains how maintainers track later ports separately.
 
 See [Codex adaptation notes](./docs/codex-adaptation.md) for the behavioral changes and current limits.
 

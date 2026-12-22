@@ -5,7 +5,6 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const EXPECTED_SKILL_COUNT = 60;
 export const SKILL_IDENTITY_LIMIT = 64;
 const MANIFEST_FIELDS = new Set([
   "name",
@@ -235,7 +234,12 @@ export async function validatePlugin(root, options = {}) {
 
   let records = [];
   try { records = await listSkillRecords(resolvedRoot); } catch (error) { errors.push(error.message); }
-  if (records.length !== EXPECTED_SKILL_COUNT) errors.push(`expected ${EXPECTED_SKILL_COUNT} skills, found ${records.length}`);
+  const catalog = JSON.parse(await fs.readFile(path.join(resolvedRoot, "yange-skills.json"), "utf8"));
+  const expected = new Set(catalog);
+  const discovered = new Set(records.map((record) => record.directory));
+  if (!catalog.length || expected.size !== catalog.length) errors.push("Yange skill catalog must be nonempty and unique");
+  for (const name of expected) if (!discovered.has(name)) errors.push(`missing skill directory: ${name}`);
+  for (const name of discovered) if (!expected.has(name)) errors.push(`unlisted skill directory: ${name}`);
   const names = new Set();
   for (const record of records) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.name ?? "")) errors.push(`${record.directory}: invalid standard skill name: ${record.name}`);
@@ -263,7 +267,7 @@ export async function validatePlugin(root, options = {}) {
     plugin: manifest.name,
     errors,
     inventory: {
-      expected: EXPECTED_SKILL_COUNT,
+      expected: catalog.length,
       discovered: records.length,
       capacity: assessSkillCapacity(manifest.name, records),
     },

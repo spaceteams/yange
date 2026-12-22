@@ -5,7 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { activationBlockers, automationDescriptors } from "../automations/benny/scripts/reconcile-state.mjs";
-import { EXPECTED_SKILL_COUNT, listSkillRecords } from "../scripts/validate-plugin.mjs";
+import { listSkillRecords } from "../scripts/validate-plugin.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -27,8 +27,6 @@ function qualifiedConfig() {
 
 test("only setup-benny is registered and the inventory includes it", async () => {
   const records = await listSkillRecords(root);
-  assert.equal(EXPECTED_SKILL_COUNT, 60);
-  assert.equal(records.length, 60);
   assert.equal(records.filter((record) => record.name === "setup-benny").length, 1);
   assert.equal(records.some((record) => record.name === "benny-triage-poll"), false);
   assert.equal(records.some((record) => record.name === "benny-reproduce-poll"), false);

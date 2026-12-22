@@ -2,12 +2,12 @@
 
 This tutorial installs the plugin, checks skill discovery, and runs one representative skill.
 
-## Install the public marketplace
+## Install the Yange marketplace
 
-Install the marketplace directly from the public GitHub repository:
+Install the marketplace directly from the Spaceteams repository:
 
 ```bash
-codex plugin marketplace add Aqua-123/pstack-for-codex
+codex plugin marketplace add spaceteams/yange
 codex plugin add pstack-for-codex@pstack-for-codex-local
 codex plugin list --json
 ```

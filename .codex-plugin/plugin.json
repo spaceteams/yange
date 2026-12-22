@@ -3,10 +3,10 @@
   "version": "0.5.0",
   "description": "Codex-native engineering workflows derived from pstack. Skills remain explicit-only so users retain workflow and authority control.",
   "author": {
-    "name": "pstack-for-codex maintainers"
+    "name": "Spaceteams"
   },
-  "homepage": "https://github.com/Aqua-123/pstack-for-codex",
-  "repository": "https://github.com/Aqua-123/pstack-for-codex",
+  "homepage": "https://github.com/spaceteams/yange",
+  "repository": "https://github.com/spaceteams/yange",
   "license": "MIT",
   "keywords": [
     "pstack",
@@ -17,11 +17,11 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "pstack for Codex",
+    "displayName": "Yange",
     "shortDescription": "Codex engineering workflows",
     "longDescription": "A Codex-native derivative of pstack for deliberate planning, implementation, review, verification, and orchestration. Every skill is explicit-only so workflow selection remains under user control.",
-    "developerName": "pstack-for-codex maintainers",
-    "websiteURL": "https://github.com/Aqua-123/pstack-for-codex",
+    "developerName": "Spaceteams",
+    "websiteURL": "https://github.com/spaceteams/yange",
     "category": "Developer Tools",
     "capabilities": [
       "Plan engineering work",

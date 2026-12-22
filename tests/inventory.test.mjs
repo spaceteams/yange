@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { EXPECTED_SKILL_COUNT, listSkillRecords } from "../scripts/validate-plugin.mjs";
+import { listSkillRecords } from "../scripts/validate-plugin.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = async (relative) => JSON.parse(await fs.readFile(path.join(root, relative), "utf8"));
@@ -22,11 +22,16 @@ test("fork and upstream identities remain separate", async () => {
   assert.equal(lock.inventory.fileCount, 642);
 });
 
+test("installed directories match the independent Yange catalog", async () => {
+  const catalog = await readJson("yange-skills.json");
+  const records = await listSkillRecords(root);
+  assert.deepEqual(records.map((record) => record.directory), catalog);
+});
+
 test("inventory accounts for every upstream file, skill, and playbook", async () => {
-  const [lock, compatibility, records] = await Promise.all([
+  const [lock, compatibility] = await Promise.all([
     readJson("upstream.lock.json"),
     readJson("compatibility/pstack-map.json"),
-    listSkillRecords(root),
   ]);
   assert.equal(new Set(lock.files.map((entry) => entry.path)).size, 642);
   assert.equal(compatibility.entries.length, 642);
@@ -40,13 +45,6 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     .filter(Boolean)
     .sort();
   assert.equal(upstreamSkills.length, 59);
-  assert.equal(records.length, EXPECTED_SKILL_COUNT);
-  assert.deepEqual(
-    records.map((record) => record.directory).filter((name) => name !== "setup-benny").sort(),
-    upstreamSkills,
-  );
-  assert.equal(records.filter((record) => record.directory === "setup-benny").length, 1);
-
   const playbooks = lock.files
     .map((entry) => entry.path.match(/^skills\/poteto-mode\/playbooks\/([^/]+)\.md$/)?.[1])
     .filter(Boolean)

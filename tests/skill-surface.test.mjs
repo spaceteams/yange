@@ -3,14 +3,13 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { EXPECTED_SKILL_COUNT, assessSkillCapacity, listSkillRecords, validatePlugin } from "../scripts/validate-plugin.mjs";
+import { assessSkillCapacity, listSkillRecords, validatePlugin } from "../scripts/validate-plugin.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("all upstream skills are discoverable, unique, standard, and explicit-only", async () => {
+test("all Yange skills are discoverable, unique, standard, and explicit-only", async () => {
   const records = await listSkillRecords(root);
-  assert.equal(records.length, EXPECTED_SKILL_COUNT);
-  assert.equal(new Set(records.map((record) => record.name)).size, EXPECTED_SKILL_COUNT);
+  assert.equal(new Set(records.map((record) => record.name)).size, records.length);
 
   for (const record of records) {
     assert.deepEqual(Object.keys(record.frontmatter).sort(), ["description", "name"]);

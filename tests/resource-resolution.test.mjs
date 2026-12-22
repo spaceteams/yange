@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { EXPECTED_SKILL_COUNT, validatePlugin } from "../scripts/validate-plugin.mjs";
+import { validatePlugin } from "../scripts/validate-plugin.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -20,7 +20,7 @@ test("skill resources resolve from an installed cache-like copy", async (context
 
   const report = await validatePlugin(installed, { probeBun: true });
   assert.deepEqual(report.errors, []);
-  assert.equal(report.inventory.discovered, EXPECTED_SKILL_COUNT);
+  assert.equal(report.inventory.discovered, report.inventory.expected);
   assert.match(report.capabilities.bun.status, /^(available|unavailable)$/);
   assert.equal(typeof report.capabilities.bun.detail, "string");
 });
