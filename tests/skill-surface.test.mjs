@@ -21,7 +21,7 @@ test("all Yange skills are discoverable, unique, standard, and explicit-only", a
 });
 
 test("capacity fallback is deterministic and never drops a skill", async () => {
-  const report = await validatePlugin(root, { probeBun: false });
+  const report = await validatePlugin(root, { probePnpm: false });
   const records = await listSkillRecords(root);
   assert.deepEqual(report.errors, []);
   assert.equal(report.inventory.discovered, records.length);

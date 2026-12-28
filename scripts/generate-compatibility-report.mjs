@@ -75,6 +75,14 @@ function classificationFor(upstreamPath) {
       validations: ["agent-template", "skill-behavior"],
     };
   }
+  if (upstreamPath === "skills/poteto-mode/scripts/bun.lock") {
+    return {
+      classification: "replaced",
+      derivedPath: "pnpm-lock.yaml",
+      preservedInvariants: ["Yange Mode script dependencies are locked for reproducible installs"],
+      validations: ["skill-behavior"],
+    };
+  }
 
   const binary = /\.(?:jpe?g|png|gif|webp)$/i.test(upstreamPath);
   const foundational = upstreamPath === "LICENSE" || upstreamPath === ".gitignore";

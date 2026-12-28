@@ -97,8 +97,19 @@ test("clean Codex profile installs, validates, and tears down the complete plugi
   assert.equal(await pathExists(path.join(installedRoot, ".git")), false);
 
   const validator = await import(`${pathToFileURL(path.join(installedRoot, "scripts/validate-plugin.mjs")).href}?smoke=${Date.now()}`);
-  const validation = await validator.validatePlugin(installedRoot, { probeBun: true });
+  const validation = await validator.validatePlugin(installedRoot, { probePnpm: true });
   assert.deepEqual(validation.errors, []);
+  const watchPr = path.join(installedRoot, "skills/yange-mode/scripts/watch-pr/watch-pr");
+  const watchCommand = { cwd: projectRoot, encoding: "utf8" };
+  const coldHelp = execFileSync(watchPr, ["--help"], watchCommand);
+  assert.match(coldHelp, /^Usage: watch-pr /);
+  assert.equal(await pathExists(path.join(installedRoot, "skills/yange-mode/scripts/node_modules/commander")), true);
+  await fs.symlink(process.execPath, path.join(userHome, "node"));
+  const warmHelp = execFileSync(watchPr, ["--help"], {
+    ...watchCommand,
+    env: { ...process.env, PATH: userHome },
+  });
+  assert.equal(warmHelp, coldHelp);
   const records = await validator.listSkillRecords(installedRoot);
   assert.equal(validation.inventory.discovered, records.length);
   assert.equal(validation.inventory.capacity.evaluated, records.length);

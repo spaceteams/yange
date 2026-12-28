@@ -9,7 +9,7 @@ Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the 
 
 ## Run
 
-`scripts/statechart` runs `scripts/statechart.ts` with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later.
+`scripts/statechart` runs `scripts/statechart.ts` with Node.js 26. On native Windows, run `node <skill dir>/scripts/statechart.ts` with Node.js 26.
 
 The first positional argument selects TLA+ or Lean 4 mode. The output folder must be new or empty in both modes.
 

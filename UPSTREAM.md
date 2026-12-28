@@ -17,10 +17,10 @@ Run `node scripts/validate-plugin.mjs` and the affected tests. Local changes nee
 
 ## Run the review locally
 
-Run these commands from the repository root with Git and Node.js. Install the locked dependencies once for [Pierre Diffs](https://www.npmjs.com/package/@pierre/diffs). The HTML file includes both diff layouts and works offline. Binary files, unusually large patches and unsupported formats show a plain diff or a pointer to the full commit.
+Run these commands from the repository root with Git, Node.js 26, and pnpm 12.31.0. Install the locked root dependencies for Pierre Diffs. The HTML file includes both diff layouts and works offline. Binary files, unusually large patches and unsupported formats show a plain diff or a pointer to the full commit.
 
 ```bash
-npm ci --ignore-scripts --no-audit --no-fund
+pnpm --filter yange install --frozen-lockfile --ignore-scripts
 review_dir=$(mktemp -d)
 node scripts/review-upstream.mjs --html > "$review_dir/review.html"
 echo "$review_dir/review.html"
@@ -50,7 +50,7 @@ Pass `--head <full-sha>` to pin the range. The [Paradev prompt](./automations/ps
 
 3. Adapt the selected behavior to the current Yange files. Preserve local choices, licensing, Codex invocation syntax and authority boundaries. Check dependencies on earlier edits and other files. Leave blocked changes pending. An upstream deletion needs a separate local decision.
 4. Test the change. Record successful ports and explicit skips in [upstream-decisions.json](./upstream-decisions.json) with the code. Each row closes one **commit and path** pair. Explain any omissions from a partial port in the reason. If you still want to review the remainder later, leave the row out.
-5. Rerun the review. Only the chosen entries should disappear. Run `npm test` with the [development prerequisites](./README.md#develop-and-verify) before release.
+5. Rerun the review. Only the chosen entries should disappear. Run `pnpm test` with the [development prerequisites](./README.md#develop-and-verify) before release.
 
 For example, a maintainer who declines a version bump could append this row to the JSON array.
 

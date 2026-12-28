@@ -1,4 +1,5 @@
-import { describe, expect, it } from "bun:test";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { type CliRuntime, main, parseArgs } from "./cli.ts";
 import { fakeReader, passingCheck } from "./fakes.test-helper.ts";
 import { renderJson, renderPretty } from "./render.ts";
@@ -34,7 +35,7 @@ function testRuntime(reader: GitHubReader): {
 
 describe("parseArgs", () => {
   it("uses the specified defaults", () => {
-    expect(parseArgs([], silentIo)).toMatchObject({
+    assert.deepEqual(parseArgs([], silentIo), {
       owner: null,
       repo: null,
       pr: null,
@@ -71,16 +72,16 @@ describe("parseArgs", () => {
       ],
       silentIo
     );
-    expect(parsed.mode).toBe("queued-stack");
-    expect(parsed.stackPrs.map(Number)).toEqual([10, 11, 12]);
-    expect(parsed.polling).toEqual({
+    assert.equal(parsed.mode, "queued-stack");
+    assert.deepEqual(parsed.stackPrs.map(Number), [10, 11, 12]);
+    assert.deepEqual(parsed.polling, {
       interval: 2.5,
       sweepInterval: 30,
       timeout: 0,
       maxQueryErrors: 3,
       allowDraft: true,
     });
-    expect(parsed.pretty).toBe(true);
+    assert.equal(parsed.pretty, true);
   });
 
   it("rejects every invalid mode and numeric shape as usage", async () => {
@@ -96,9 +97,9 @@ describe("parseArgs", () => {
     ];
     for (const argv of invalid) {
       const harness = testRuntime(fakeReader());
-      expect(await main(argv, harness.runtime)).toBe(64);
-      expect(harness.stdout).toEqual([]);
-      expect(harness.stderr.join("")).toContain("error:");
+      assert.equal(await main(argv, harness.runtime), 64);
+      assert.deepEqual(harness.stdout, []);
+      assert.ok(harness.stderr.join("").includes("error:"));
     }
   });
 });
@@ -140,27 +141,23 @@ describe("rendering", () => {
 
   it("emits compact valid JSON by default", () => {
     const rendered = renderJson(status);
-    expect(rendered.endsWith("\n")).toBe(true);
-    expect(JSON.parse(rendered)).toEqual(status);
+    assert.equal(rendered.endsWith("\n"), true);
+    assert.deepEqual(JSON.parse(rendered), status);
   });
 
   it("renders the Markdown table from the same verdict only", () => {
     const rendered = renderPretty(status);
-    expect(rendered).toContain("| PR | CI | Review | Merge |");
-    expect(rendered).toContain(
-      "| [#1](https://github.com/owner/repo/pull/1) | \u2014 | \u2014 | ✅ merged |"
-    );
+    assert.ok(rendered.includes("| PR | CI | Review | Merge |"));
+    assert.ok(rendered.includes("| [#1](https://github.com/owner/repo/pull/1) | \u2014 | \u2014 | ✅ merged |"));
   });
 });
 
 describe("main", () => {
   it("returns EX_USAGE 64 and writes usage errors only to stderr", async () => {
     const harness = testRuntime(fakeReader());
-    expect(await main(["--interval", "0"], harness.runtime)).toBe(64);
-    expect(harness.stdout).toEqual([]);
-    expect(harness.stderr.join("")).toContain(
-      "option '--interval <seconds>' argument '0' is invalid"
-    );
+    assert.equal(await main(["--interval", "0"], harness.runtime), 64);
+    assert.deepEqual(harness.stdout, []);
+    assert.ok(harness.stderr.join("").includes("option '--interval <seconds>' argument '0' is invalid"));
   });
 
   it("bypasses the queue machine for queued-stack status-only", async () => {
@@ -179,16 +176,16 @@ describe("main", () => {
       ],
       harness.runtime
     );
-    expect(code).toBe(0);
-    expect(harness.stdout).toHaveLength(1);
+    assert.equal(code, 0);
+    assert.equal(harness.stdout.length, 1);
     const verdict: unknown = JSON.parse(harness.stdout[0]);
-    expect(verdict).toMatchObject({
+    assert.partialDeepStrictEqual(verdict, {
       kind: "STATUS",
       terminal: true,
       exitCode: 0,
       mode: "queued-stack",
     });
-    expect(harness.stdout[0]).not.toContain('"kind":"QUEUE"');
+    assert.ok(!harness.stdout[0].includes('"kind":"QUEUE"'));
   });
 
   it("returns exit 4 for a hidden GitHub-side CI refusal", async () => {
@@ -202,9 +199,9 @@ describe("main", () => {
       ["--owner", "owner", "--repo", "repo", "--pr", "1"],
       harness.runtime
     );
-    expect(code).toBe(4);
-    expect(harness.stdout).toHaveLength(1);
-    expect(JSON.parse(harness.stdout[0])).toMatchObject({
+    assert.equal(code, 4);
+    assert.equal(harness.stdout.length, 1);
+    assert.partialDeepStrictEqual(JSON.parse(harness.stdout[0]), {
       kind: "BLOCKER",
       exitCode: 4,
       blocker: {
@@ -217,8 +214,8 @@ describe("main", () => {
   it("shows help without touching the reader", async () => {
     const reader = fakeReader();
     const harness = testRuntime(reader);
-    expect(await main(["--help"], harness.runtime)).toBe(0);
-    expect(harness.stdout.join("")).toContain("JSON (NDJSON while polling)");
-    expect(reader.calls).toEqual([]);
+    assert.equal(await main(["--help"], harness.runtime), 0);
+    assert.ok(harness.stdout.join("").includes("JSON (NDJSON while polling)"));
+    assert.deepEqual(reader.calls, []);
   });
 });

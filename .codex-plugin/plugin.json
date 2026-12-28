@@ -1,6 +1,6 @@
 {
   "name": "yange",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Codex skills for building and maintaining Spaceteams' systems. Every skill requires explicit invocation.",
   "author": {
     "name": "Spaceteams"

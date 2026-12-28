@@ -1393,10 +1393,10 @@
     {
       "upstreamPath": "skills/poteto-mode/scripts/bun.lock",
       "upstreamSha256": "667d9cf7222e9aae3fa42a4be383e657784216e9df115da02227fbc5ac7bbe46",
-      "classification": "adapted",
-      "derivedPath": "skills/yange-mode/scripts/bun.lock",
+      "classification": "replaced",
+      "derivedPath": "pnpm-lock.yaml",
       "preservedInvariants": [
-        "the skill or supporting resource preserves its user-visible purpose"
+        "Yange Mode script dependencies are locked for reproducible installs"
       ],
       "validations": [
         "skill-behavior"

@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "bun test --timeout 30000 check-plan.test.ts watch-pr",
+    "test": "node --test --test-timeout=30000 check-plan.test.ts watch-pr/*.test.ts",
     "typecheck": "tsc --project watch-pr/tsconfig.json --noEmit --strict"
   },
   "dependencies": {
     "commander": "14.0.0"
   },
   "devDependencies": {
-    "bun-types": "latest",
-    "typescript": "latest"
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
   }
 }

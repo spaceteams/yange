@@ -1,70 +1,55 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const scripts = join(root, "skills", "yange-mode", "scripts");
+const watchPr = join(scripts, "watch-pr", "watch-pr");
 
 test("Codex package identity is consistent", () => {
   const packageJson = JSON.parse(readFileSync(join(scripts, "package.json"), "utf8"));
-  const lock = readFileSync(join(scripts, "bun.lock"), "utf8");
+  const lock = readFileSync(join(root, "pnpm-lock.yaml"), "utf8");
   assert.equal(packageJson.name, "@yange/yange-mode-tools");
-  assert.match(lock, /"name": "@yange\/yange-mode-tools"/);
+  assert.match(lock, /^  skills\/yange-mode\/scripts:/m);
   assert.doesNotMatch(lock, /@cursor-skill/);
   const checker = readFileSync(join(scripts, "check-plan.mjs"), "utf8");
   assert.doesNotMatch(checker, /grok-4\.6-fast-xhigh|"\/goal"/);
   assert.match(checker, /configured fast profile/);
 });
 
-test("missing Bun fails before dependency state is created", async () => {
-  const fixture = mkdtempSync(join(tmpdir(), "yange-bun-preflight-"));
-  const emptyPath = join(fixture, "empty-path");
-  const packageDir = join(fixture, "scripts");
-  mkdirSync(emptyPath);
-  mkdirSync(packageDir);
-  writeFileSync(join(packageDir, "package.json"), "{}\n");
-  writeFileSync(join(packageDir, "bun.lock"), "{}\n");
-  const bootstrapUrl = pathToFileURL(join(scripts, "bootstrap.ts")).href;
-  const source = `
-    import { ensureDependenciesInstalled } from ${JSON.stringify(bootstrapUrl)};
-    try {
-      ensureDependenciesInstalled({ scriptsDirectory: ${JSON.stringify(packageDir)} });
-    } catch (error) {
-      process.stderr.write(String(error.message) + "\\n");
-      process.exit(23);
-    }
-  `;
-  const result = spawnSync(process.execPath, ["--input-type=module", "--eval", source], {
-    env: { ...process.env, PATH: emptyPath },
+test("watch-pr reports missing pnpm before creating dependency state", (context) => {
+  const fixture = mkdtempSync(join(tmpdir(), "yange-pnpm-preflight-"));
+  context.after(() => rmSync(fixture, { recursive: true, force: true }));
+  const bin = join(fixture, "bin");
+  const packageDir = join(fixture, "skills", "yange-mode", "scripts");
+  mkdirSync(bin);
+  symlinkSync(process.execPath, join(bin, "node"));
+  cpSync(scripts, packageDir, {
+    recursive: true,
+    filter: (source) => !source.split(sep).includes("node_modules"),
+  });
+  const result = spawnSync(join(packageDir, "watch-pr", "watch-pr"), ["--help"], {
+    env: { ...process.env, PATH: bin },
     encoding: "utf8",
   });
-  assert.equal(result.status, 23);
-  assert.match(result.stderr, /^Bun is required to run Yange tools\./m);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /pnpm is required to install watch-pr dependencies\./);
   assert.equal(existsSync(join(packageDir, "node_modules")), false);
-  rmSync(fixture, { recursive: true, force: true });
 });
 
-test("tool launchers report the same missing Bun preflight", () => {
-  const fixture = mkdtempSync(join(tmpdir(), "yange-bun-launchers-"));
-  for (const launcher of [
-    join(scripts, "watch-pr", "watch-pr"),
-  ]) {
-    const result = spawnSync(launcher, ["--help"], {
-      env: { ...process.env, PATH: fixture },
-      encoding: "utf8",
-    });
-    assert.equal(result.status, 127);
-    assert.equal(
-      result.stderr,
-      "Bun is required to run Yange tools. Install Bun and retry.\n"
-    );
-  }
-  assert.deepEqual(execFileSync("find", [fixture, "-mindepth", "1"], { encoding: "utf8" }), "");
-  rmSync(fixture, { recursive: true, force: true });
+test("watch-pr reports missing Node.js", (context) => {
+  const fixture = mkdtempSync(join(tmpdir(), "yange-node-preflight-"));
+  context.after(() => rmSync(fixture, { recursive: true, force: true }));
+  const result = spawnSync(watchPr, ["--help"], {
+    env: { ...process.env, PATH: fixture },
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 127);
+  assert.equal(result.stderr, "watch-pr requires Node.js 26.\n");
 });
 
 test("worktree audit contains no private transcript lookup or delete command", () => {

@@ -99,25 +99,19 @@ The two stable automation names are `yange-benny-triage` and `yange-benny-reprod
 
 ## Develop and verify
 
-The metadata and resource validator requires Node.js. The watch-PR scripts require [Bun](https://bun.sh/).
+Use Node.js 26 and pnpm 12.31.0. Run these commands from the repository root.
 
 ```bash
-npm ci --ignore-scripts --no-audit --no-fund
+pnpm install --frozen-lockfile --ignore-scripts
 node scripts/validate-plugin.mjs --json
-node --test tests/*.test.mjs
-cd skills/yange-mode/scripts
-bun install --frozen-lockfile
-bun test --timeout 30000 check-plan.test.ts watch-pr
-bun run typecheck
+pnpm run verify:offline
 ```
 
-The `$statechart` scripts run on Node.js 22.18+ and have their own offline tests. Tests that need TLC skip themselves unless `TLA2TOOLS` points to `tla2tools.jar`:
+Run `pnpm test` for the release gate. It also installs and checks the plugin in a temporary profile with the `codex` CLI.
 
-```bash
-npm run test:statechart
-```
+Run `pnpm run test:statechart` to check statechart separately. Set `TLA2TOOLS` to the path to `tla2tools.jar` to include the TLC tests.
 
-The validator reports Bun as an optional capability. Skills that depend on the Bun scripts must stop or declare their fallback when Bun is unavailable.
+On first use in an installed plugin, `watch-pr` uses pnpm to install Commander from the workspace lockfile. The validator reports whether pnpm is available.
 
 ## Update or remove
 

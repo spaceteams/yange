@@ -135,7 +135,7 @@ const launcher = path.join(here, "../statechart");
 
 const launcherTools = () => {
   const bin = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-bin-"));
-  for (const tool of ["dirname", "readlink", "sed"]) {
+  for (const tool of ["dirname", "readlink"]) {
     const found = spawnSync("sh", ["-c", `command -v ${tool}`], { encoding: "utf8" });
     fs.symlinkSync(found.stdout.trim(), path.join(bin, tool));
   }
@@ -178,37 +178,16 @@ const unsetNode = () => {
   return bin;
 };
 
-const fakeBun = (version: string) => () => {
-  const bin = launcherTools();
-  fs.writeFileSync(
-    path.join(bin, "bun"),
-    `#!/bin/sh\n[ "$1" = --version ] && echo ${version} && exit\necho "$1"\n`,
-    { mode: 0o755 },
-  );
-  return bin;
-};
-
-test("the launcher runs statechart.ts on Bun 1.1.5 when PATH has no Node", () => {
-  const r = run(path.join(corpus, "Login"), {
-    command: [launcher],
-    env: { PATH: fakeBun("1.1.5")() },
-  });
-  assert.equal(r.stderr, "");
-  assert.equal(r.status, 0);
-  assert.equal(r.stdout, `${path.join(here, "../statechart.ts")}\n`);
-});
-
 for (const [what, bin] of [
   ["has none", launcherTools],
-  ["has only a node that fails --version", unsetNode],
-  ["has only Bun 1.1.4", fakeBun("1.1.4")],
+  ["has only a node that fails to start", unsetNode],
 ] satisfies [string, () => string][]) {
-  test(`the launcher stops with exit 127 and names only the runtimes when PATH ${what}`, () => {
+  test(`the launcher reports the Node.js requirement when PATH ${what}`, () => {
     const r = run(path.join(corpus, "Login"), { command: [launcher], env: { PATH: bin() } });
     assert.equal(r.status, 127);
     assert.equal(
       r.stderr,
-      "statechart needs Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later.\n",
+      "statechart requires Node.js 26.\n",
     );
     assert.deepEqual(r.files, []);
   });
@@ -841,7 +820,8 @@ for (const [what, body, words] of [
 test("a view module that throws null stops the command with exit 2 and no stack trace", () => {
   const r = run(path.join(corpus, "Login"), { view: writeView("throw null;\n") });
   assert.equal(r.status, 2);
-  assert.equal(r.stderr, "null\n");
+  assert.match(r.stderr, /(?:^|\n)null\n$/);
+  assert.doesNotMatch(r.stderr, /^\s+at /m);
   assert.deepEqual(r.files, []);
   assert.deepEqual(r.configs, {});
 });

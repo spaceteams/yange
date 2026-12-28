@@ -1,4 +1,5 @@
-import { describe, expect, it } from "bun:test";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { WatcherQueryError } from "./github.ts";
 import {
   applyQueueSnapshot,
@@ -63,9 +64,10 @@ describe("readiness truth table", () => {
       ["CLEAN", "SUCCESS", "allowed"],
     ];
     for (const [mergeStateStatus, headRollupState, expected] of cases) {
-      expect(
-        assessGitHubMerge({ mergeStateStatus, headRollupState }).kind
-      ).toBe(expected);
+      assert.equal(
+        assessGitHubMerge({ mergeStateStatus, headRollupState }).kind,
+        expected,
+      );
     }
   });
 
@@ -81,10 +83,10 @@ describe("readiness truth table", () => {
       pendingHistory: "include",
       allowDraft: false,
     });
-    expect(snapshot.kind).toBe("open");
+    assert.equal(snapshot.kind, "open");
     if (snapshot.kind !== "open") throw new Error("expected open snapshot");
-    expect(snapshot.ci.kind).toBe("ci-github-rejected");
-    expect(classifyPr(snapshot)).toMatchObject({
+    assert.equal(snapshot.ci.kind, "ci-github-rejected");
+    assert.partialDeepStrictEqual(classifyPr(snapshot), {
       kind: "blocker",
       blocker: { kind: "failing-checks" },
     });
@@ -102,10 +104,10 @@ describe("snapshot query planning", () => {
       pendingHistory: "omit",
       allowDraft: false,
     });
-    expect(snapshot.kind).toBe("open");
+    assert.equal(snapshot.kind, "open");
     if (snapshot.kind !== "open") throw new Error("expected open snapshot");
-    expect(snapshot.ci.kind).toBe("ci-pending");
-    expect(reader.calls).toEqual([
+    assert.equal(snapshot.ci.kind, "ci-pending");
+    assert.deepEqual(reader.calls, [
       "pullRequest",
       "reviewThreadPage:null",
       "checksFastPath",
@@ -120,7 +122,7 @@ describe("snapshot query planning", () => {
       pendingHistory: "omit",
       allowDraft: false,
     });
-    expect(settled.calls).toContain("commitRollups");
+    assert.ok(settled.calls.includes("commitRollups"));
 
     const failed = fakeReader({
       fastPath: { kind: "checks", checks: [failedCheck()] },
@@ -131,14 +133,14 @@ describe("snapshot query planning", () => {
       pendingHistory: "omit",
       allowDraft: false,
     });
-    expect(failed.calls).toContain("commitRollups");
+    assert.ok(failed.calls.includes("commitRollups"));
   });
 
   it("short-circuits merged rows before threads and checks", async () => {
     const reader = fakeReader({
       facts: { state: "MERGED", mergedAt: "2026-07-26T00:00:00Z" },
     });
-    expect(
+    assert.equal(
       (
         await readSnapshot({
           reader,
@@ -146,9 +148,10 @@ describe("snapshot query planning", () => {
           pendingHistory: "include",
           allowDraft: false,
         })
-      ).kind
-    ).toBe("merged");
-    expect(reader.calls).toEqual(["pullRequest"]);
+      ).kind,
+      "merged",
+    );
+    assert.deepEqual(reader.calls, ["pullRequest"]);
   });
 });
 
@@ -169,7 +172,7 @@ it("scans stacks tier-major so an upstack conflict outranks frontier CI", async 
     allowDraft: false,
   });
   const decision = selectTierMajorStackDecision([frontier, upstack]);
-  expect(decision).toMatchObject({
+  assert.partialDeepStrictEqual(decision, {
     kind: "blocker",
     blocker: { kind: "merge-conflicts", pr: { number: 11 } },
   });
@@ -191,11 +194,9 @@ it("attributes a stack wait to the PR whose checks are pending, not the bottom",
     allowDraft: false,
   });
   const decision = selectTierMajorStackDecision([readyBottom, pendingUpstack]);
-  expect(decision).toMatchObject({
-    kind: "waiting",
-    frontier: { number: 21 },
-    pending: [{ name: "upstack-build" }],
-  });
+  assert.ok(decision.kind === "waiting");
+  assert.equal(decision.frontier.number, 21);
+  assert.deepEqual(decision.pending.map(({ name }) => name), ["upstack-build"]);
 });
 
 it("waits on a draft while checks are pending, then reports the draft gate", async () => {
@@ -208,7 +209,7 @@ it("waits on a draft while checks are pending, then reports the draft gate", asy
     pendingHistory: "omit",
     allowDraft: false,
   });
-  expect(classifyPr(pending).kind).toBe("waiting");
+  assert.equal(classifyPr(pending).kind, "waiting");
 
   const settled = await readSnapshot({
     reader: fakeReader({ facts: { isDraft: true } }),
@@ -216,7 +217,7 @@ it("waits on a draft while checks are pending, then reports the draft gate", asy
     pendingHistory: "omit",
     allowDraft: false,
   });
-  expect(classifyPr(settled)).toMatchObject({
+  assert.partialDeepStrictEqual(classifyPr(settled), {
     kind: "blocker",
     blocker: { kind: "merge-gate", reason: "draft-pr" },
   });
@@ -241,16 +242,12 @@ describe("queued-stack cadence", () => {
     let state = createQueueState(queue, 0);
     const first = await openSnapshot(queue[0]);
     state = applyQueueSnapshot(state, first, 0, options).state;
-    expect(state.work).toMatchObject({
-      kind: "whole-stack-sweep",
-      remaining: [{ number: 21 }, { number: 22 }],
-    });
+    assert.ok(state.work?.kind === "whole-stack-sweep");
+    assert.deepEqual(state.work.remaining.map(({ number }) => number), [21, 22]);
     const second = await openSnapshot(queue[1]);
     state = applyQueueSnapshot(state, second, 60, options).state;
-    expect(state.work).toMatchObject({
-      kind: "whole-stack-sweep",
-      remaining: [{ number: 22 }],
-    });
+    assert.ok(state.work?.kind === "whole-stack-sweep");
+    assert.deepEqual(state.work.remaining.map(({ number }) => number), [22]);
   });
 
   it("resumes the sweep at the PR whose read failed", async () => {
@@ -297,8 +294,8 @@ describe("queued-stack cadence", () => {
       contexts: [context(20), middle, context(22)],
       options,
     });
-    await expect(running).rejects.toThrow("stop after resume proof");
-    expect(timeline).toEqual([
+    await assert.rejects(running, /stop after resume proof/);
+    assert.deepEqual(timeline, [
       "emit:QUEUE",
       "read:20",
       "fail:21",
@@ -321,7 +318,7 @@ describe("queued-stack cadence", () => {
       0,
       options
     );
-    expect(first.completedSweepRows).toBeNull();
+    assert.equal(first.completedSweepRows, null);
     state = first.state;
     const second = applyQueueSnapshot(
       state,
@@ -329,10 +326,11 @@ describe("queued-stack cadence", () => {
       5,
       options
     );
-    expect(
-      second.completedSweepRows?.map((row) => Number(row.context.number))
-    ).toEqual([30, 31]);
-    expect(second.state.nextSweepAt).toBe(305);
+    assert.deepEqual(
+      second.completedSweepRows?.map((row) => Number(row.context.number)),
+      [30, 31],
+    );
+    assert.equal(second.state.nextSweepAt, 305);
   });
 
   it("ADVANCE continues directly to the new frontier without sleeping", async () => {
@@ -381,10 +379,10 @@ describe("queued-stack cadence", () => {
       contexts: [one, two],
       options,
     });
-    await expect(running).rejects.toThrow("stop after advance proof");
-    expect(emitted.some((event) => event.kind === "ADVANCE")).toBe(true);
+    await assert.rejects(running, /stop after advance proof/);
+    assert.equal(emitted.some((event) => event.kind === "ADVANCE"), true);
     const firstSleep = timeline.indexOf("sleep");
-    expect(timeline.slice(firstSleep, firstSleep + 5)).toEqual([
+    assert.deepEqual(timeline.slice(firstSleep, firstSleep + 5), [
       "sleep",
       "read:40",
       "emit:ADVANCE",
@@ -403,21 +401,21 @@ describe("queued-stack cadence", () => {
       options
     ).state;
     const first = evaluateQueue(state, 0, options);
-    expect(first.kind).toBe("waiting");
+    assert.equal(first.kind, "waiting");
     if (first.kind !== "waiting") throw new Error("expected waiting");
-    expect(first.emit).toBe(true);
+    assert.equal(first.emit, true);
     const second = evaluateQueue(first.state, 10, options);
-    expect(second.kind).toBe("waiting");
+    assert.equal(second.kind, "waiting");
     if (second.kind !== "waiting") throw new Error("expected waiting");
-    expect(second.emit).toBe(false);
-    expect(planQueue(second.state, 300).work?.kind).toBe("whole-stack-sweep");
+    assert.equal(second.emit, false);
+    assert.equal(planQueue(second.state, 300).work?.kind, "whole-stack-sweep");
   });
 });
 
 it("uses the specified retry floor and cap", () => {
-  expect(queryBackoffSeconds(1, 1)).toBe(60);
-  expect(queryBackoffSeconds(1, 2)).toBe(120);
-  expect(queryBackoffSeconds(60, 4)).toBe(300);
+  assert.equal(queryBackoffSeconds(1, 1), 60);
+  assert.equal(queryBackoffSeconds(1, 2), 120);
+  assert.equal(queryBackoffSeconds(60, 4), 300);
 });
 
 
@@ -445,9 +443,9 @@ describe("polling deadline sleeps", () => {
       const result = mode === "queued-stack"
         ? await runQueued({ dependencies, contexts: [context(1)], options: polling })
         : await runSimple({ dependencies, contexts: [context(1)], mode: "single", statusOnly: false, options: polling });
-      expect(result.kind).toBe("TIMEOUT");
-      expect(sleeps).toEqual([5]);
-      expect(now).toBe(5);
+      assert.equal(result.kind, "TIMEOUT");
+      assert.deepEqual(sleeps, [5]);
+      assert.equal(now, 5);
     });
   }
   it("preserves the polling interval when the deadline is disabled", async () => {
@@ -475,8 +473,8 @@ describe("polling deadline sleeps", () => {
       contexts: [context(1)], mode: "single", statusOnly: false,
       options: { ...options, interval: 60, timeout: 0 },
     });
-    expect(result.kind).toBe("READY");
-    expect(sleeps).toEqual([60]);
+    assert.equal(result.kind, "READY");
+    assert.deepEqual(sleeps, [60]);
   });
 
 });

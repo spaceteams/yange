@@ -1,130 +1,33 @@
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const defaultScriptsDirectory = dirname(fileURLToPath(import.meta.url));
+const workspace = fileURLToPath(new URL("../../../", import.meta.url));
+const manifest = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8"));
+const installedManifest = join(import.meta.dirname, "node_modules", "commander", "package.json");
 
-export interface DependencyBootstrapOptions {
-  readonly scriptsDirectory?: string;
-  readonly env?: NodeJS.ProcessEnv;
-}
-
-function runBun(
-  bun: string,
-  args: readonly string[],
-  options: {
-    readonly cwd?: string;
-    readonly env: NodeJS.ProcessEnv;
-    readonly stdio?: "pipe" | "inherit";
-  }
-): { readonly status: number | null; readonly stdout: string; readonly stderr: string } {
-  try {
-    if (options.stdio === "inherit") {
-      execFileSync(bun, [...args], {
-        cwd: options.cwd,
-        env: options.env,
-        stdio: "inherit",
-      });
-      return { status: 0, stdout: "", stderr: "" };
-    }
-    const stdout = execFileSync(bun, [...args], {
-      cwd: options.cwd,
-      env: options.env,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-    return { status: 0, stdout: stdout ?? "", stderr: "" };
-  } catch (error) {
-    const failure = error as {
-      status?: number | null;
-      stdout?: string | Buffer;
-      stderr?: string | Buffer;
-      message?: string;
-    };
-    if (options.stdio === "inherit") {
-      return { status: failure.status ?? 1, stdout: "", stderr: "" };
-    }
-    return {
-      status: failure.status ?? 1,
-      stdout: String(failure.stdout ?? ""),
-      stderr: String(failure.stderr ?? failure.message ?? ""),
-    };
-  }
-}
-
-function resolveBunExecutable(env: NodeJS.ProcessEnv): string {
-  const executable = basename(process.execPath).toLowerCase();
-  const candidate = executable === "bun" || executable === "bun.exe"
-    ? process.execPath
-    : "bun";
-  const probe = runBun(candidate, ["--version"], { env, stdio: "pipe" });
-  if (probe.status !== 0) {
-    throw new Error(
-      "Bun is required to run Yange tools. Install Bun and retry."
-    );
-  }
-  return candidate;
-}
-
-function currentInstallKey(scriptsDirectory: string): string {
-  return createHash("sha256")
-    .update(readFileSync(join(scriptsDirectory, "package.json")))
-    .update("\0")
-    .update(readFileSync(join(scriptsDirectory, "bun.lock")))
-    .digest("hex");
-}
-
-export function ensureDependenciesInstalled(
-  options: DependencyBootstrapOptions = {}
-): void {
-  const scriptsDirectory = options.scriptsDirectory ?? defaultScriptsDirectory;
-  const env = options.env ?? process.env;
-  const bun = resolveBunExecutable(env);
-  const nodeModulesDirectory = join(scriptsDirectory, "node_modules");
-  const commanderPackagePath = join(
-    nodeModulesDirectory,
-    "commander",
-    "package.json"
-  );
-  const installKeyPath = join(
-    nodeModulesDirectory,
-    ".yange-mode-tools-install-key"
-  );
-  const installKey = currentInstallKey(scriptsDirectory);
+export function ensureDependenciesInstalled(): void {
   if (
-    existsSync(commanderPackagePath) &&
-    existsSync(installKeyPath) &&
-    readFileSync(installKeyPath, "utf8").trim() === installKey
+    existsSync(installedManifest) &&
+    JSON.parse(readFileSync(installedManifest, "utf8")).version === manifest.dependencies.commander
   ) {
     return;
   }
 
-  const result = runBun(bun, ["install", "--frozen-lockfile"], {
-    cwd: scriptsDirectory,
-    env,
-    stdio: "pipe",
-  });
+  const result = spawnSync(
+    "pnpm",
+    ["--filter", `${manifest.name}>commander`, "install", "--frozen-lockfile", "--ignore-scripts"],
+    { cwd: workspace, encoding: "utf8" },
+  );
+  if (result.error) {
+    if ("code" in result.error && result.error.code === "ENOENT") {
+      throw new Error("pnpm is required to install watch-pr dependencies. Install pnpm and retry.");
+    }
+    throw result.error;
+  }
   if (result.status !== 0) {
-    process.stdout.write(result.stdout);
-    process.stderr.write(result.stderr);
-    throw new Error(
-      `bun install --frozen-lockfile exited with status ${result.status ?? "unavailable"}`
-    );
+    process.stderr.write(result.stdout + result.stderr);
+    throw new Error(`pnpm could not install watch-pr dependencies (exit ${result.status ?? result.signal}).`);
   }
-  if (!existsSync(commanderPackagePath)) {
-    throw new Error(
-      "bun install --frozen-lockfile completed without installing commander"
-    );
-  }
-
-  writeFileSync(installKeyPath, `${installKey}\n`);
-
-  const restarted = runBun(bun, process.argv.slice(1), {
-    cwd: process.cwd(),
-    env,
-    stdio: "inherit",
-  });
-  process.exit(restarted.status ?? 1);
 }

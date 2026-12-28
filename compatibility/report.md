@@ -13,8 +13,8 @@
 | Classification | Files |
 |---|---:|
 | preserved | 499 |
-| adapted | 140 |
-| replaced | 2 |
+| adapted | 139 |
+| replaced | 3 |
 | provenance-only | 1 |
 
 ## Upstream refresh delta
@@ -287,7 +287,7 @@ No candidate upstream snapshot was supplied, or it matches the lock.
 | `skills/poteto-mode/playbooks/worktree-cleanup.md` | adapted | `skills/yange-mode/playbooks/worktree-cleanup.md` | skill-behavior |
 | `skills/poteto-mode/references/bugbot-triage.md` | adapted | `skills/yange-mode/references/bugbot-triage.md` | skill-behavior |
 | `skills/poteto-mode/scripts/bootstrap.ts` | adapted | `skills/yange-mode/scripts/bootstrap.ts` | skill-behavior |
-| `skills/poteto-mode/scripts/bun.lock` | adapted | `skills/yange-mode/scripts/bun.lock` | skill-behavior |
+| `skills/poteto-mode/scripts/bun.lock` | replaced | `pnpm-lock.yaml` | skill-behavior |
 | `skills/poteto-mode/scripts/package.json` | adapted | `skills/yange-mode/scripts/package.json` | skill-behavior |
 | `skills/poteto-mode/scripts/watch-pr/cli.test.ts` | adapted | `skills/yange-mode/scripts/watch-pr/cli.test.ts` | skill-behavior |
 | `skills/poteto-mode/scripts/watch-pr/cli.ts` | adapted | `skills/yange-mode/scripts/watch-pr/cli.ts` | skill-behavior |

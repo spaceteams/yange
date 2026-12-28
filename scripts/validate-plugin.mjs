@@ -185,17 +185,17 @@ async function validateResources(root, records) {
   return errors;
 }
 
-export async function probeBunCapability() {
+export async function probePnpmCapability() {
   return new Promise((resolve) => {
-    const child = spawn("bun", ["--version"], { stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn("pnpm", ["--version"], { stdio: ["ignore", "pipe", "pipe"] });
     let stdout = "";
     let stderr = "";
     child.stdout.on("data", (chunk) => { stdout += chunk; });
     child.stderr.on("data", (chunk) => { stderr += chunk; });
-    child.on("error", (error) => resolve({ status: "unavailable", detail: error.code === "ENOENT" ? "bun is not installed" : error.message }));
-    child.on("exit", (code) => resolve(code === 0
-      ? { status: "available", detail: `bun ${stdout.trim()}` }
-      : { status: "unavailable", detail: stderr.trim() || `bun exited ${code}` }));
+    child.on("error", (error) => resolve({ status: "unavailable", detail: error.code === "ENOENT" ? "pnpm is not installed" : error.message }));
+    child.on("close", (code) => resolve(code === 0
+      ? { status: "available", detail: `pnpm ${stdout.trim()}` }
+      : { status: "unavailable", detail: stderr.trim() || `pnpm exited ${code}` }));
   });
 }
 
@@ -259,9 +259,9 @@ export async function validatePlugin(root, options = {}) {
   }
   errors.push(...await validateResources(resolvedRoot, records));
 
-  const bun = options.probeBun === false
-    ? { status: "not-probed", detail: "Bun probe disabled by caller" }
-    : await probeBunCapability();
+  const pnpm = options.probePnpm === false
+    ? { status: "not-probed", detail: "pnpm probe disabled by caller" }
+    : await probePnpmCapability();
   return {
     status: errors.length ? "invalid" : "valid",
     plugin: manifest.name,
@@ -271,15 +271,15 @@ export async function validatePlugin(root, options = {}) {
       discovered: records.length,
       capacity: assessSkillCapacity(manifest.name, records),
     },
-    capabilities: { bun },
+    capabilities: { pnpm },
   };
 }
 
 function parseArgs(argv) {
-  const options = { root: process.cwd(), probeBun: true, json: false };
+  const options = { root: process.cwd(), probePnpm: true, json: false };
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === "--root") options.root = argv[++index];
-    else if (argv[index] === "--no-bun-probe") options.probeBun = false;
+    else if (argv[index] === "--no-pnpm-probe") options.probePnpm = false;
     else if (argv[index] === "--json") options.json = true;
     else throw new Error(`Unexpected argument: ${argv[index]}`);
   }

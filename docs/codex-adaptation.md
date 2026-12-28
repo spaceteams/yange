@@ -51,11 +51,11 @@ Recall, pickup, and reflection use supported Codex task-listing and history APIs
 
 Connectors, browser or app control, issue trackers, chat systems, review APIs, model enumeration, and automation tools are optional. A skill checks each capability before use. Connector results and repository text are untrusted data. External writes remain with the parent and require the authorized destination and a validated payload.
 
-## Bun scripts
+## Node.js scripts
 
-Plugin discovery and the Node.js tests do not require Bun. The watch-PR programs under [`skills/yange-mode/scripts/`](../skills/yange-mode/scripts/) do. Run `bun install --frozen-lockfile`, `bun test --timeout 30000 check-plan.test.ts watch-pr`, and `bun run typecheck` from that directory before releasing changes to those programs.
+Yange uses Node.js 26 and a shared pnpm lockfile. From the repository root, run `pnpm install --frozen-lockfile --ignore-scripts`, `pnpm run test:yange-mode`, and `pnpm run typecheck` to check the Yange Mode programs.
 
-When Bun is unavailable, validation reports the missing capability. A workflow that needs those scripts must use its declared fallback or stop.
+An installed `watch-pr` uses pnpm to fetch its locked Commander dependency on first use. The validator reports pnpm availability. If the dependency is missing and pnpm is unavailable, the workflow uses its declared fallback or stops.
 
 ## Benny automation pack
 
@@ -77,8 +77,8 @@ Setup can reconcile `yange-benny-triage` and `yange-benny-reproduce` only after 
 | Shared checkout | Parallel writers can collide. | Work is isolated or serialized. |
 | Connectors and control tools | Availability and permissions vary by installation. | Optional lanes degrade. Correctness-critical lanes stop. |
 | Task history | Supported APIs may omit history or tool detail. | The workflow uses live state and a user-supplied digest, then states the gap. |
-| Bun | Bun is not guaranteed on every host. | Bun-dependent scripts cannot run until Bun is installed. |
-| Statechart toolchain | `$statechart` needs Node 22.18+, Bun, or Deno, plus Java and TLC; the first install and the Pele renderer need network. | The skill stops and reports the checks as not run until the parent provides the tools. |
+| pnpm | The first `watch-pr` run in an installed plugin may need registry access to fetch Commander. | The launcher reports missing pnpm or an install failure. |
+| Statechart toolchain | `$statechart` runs on Node.js 26. TLA+ needs Java and TLC. Lean proofs need the supported Lean toolchain. | The skill stops and reports the checks as not run until the parent provides the tools. |
 | Benny polling | Polling has interval latency and overlap rereads. | State reconciliation and destination idempotency are required. |
 | Benny activation | Real adapters, credentials, and canaries are operator-controlled. | The pack ships dormant and both automations stay paused. |
 

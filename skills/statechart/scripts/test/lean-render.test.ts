@@ -1,19 +1,14 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import { createRequire } from "node:module";
-import os from "node:os";
 import path from "node:path";
 import { before, test } from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import fc from "fast-check";
+import { JSDOM } from "jsdom";
+import { render } from "pele";
 import { encodeText, renderFlow } from "../lean/backends/mermaid.ts";
 import type { Flow, FlowShape } from "../lean/ir.ts";
 
-type RenderFn = (
-  text: string,
-  options?: { limit?: number; outputLimit?: number; maxEdges?: number },
-) => { svg: string };
 type MermaidApi = { parse: (text: string) => Promise<unknown> };
 
 const PELE_OPTS = { limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 };
@@ -25,45 +20,12 @@ const cssMatch = guide.match(/```css\n([\s\S]*?)```/);
 assert.ok(cssMatch, "references/render.md has no css block");
 const theme = cssMatch[1];
 
-const cache = path.join(
-  process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), ".cache"),
-  "statechart",
-);
-
-const install = (name: string, checkPkg: string, ...packages: string[]) => {
-  const dir = path.join(cache, name);
-  const pkgJson = path.join(dir, "package.json");
-  if (fs.existsSync(pkgJson)) {
-    try {
-      const req = createRequire(pkgJson);
-      req.resolve(checkPkg);
-      return req;
-    } catch {}
-  }
-  execFileSync(
-    "npm",
-    ["install", "--prefix", dir, "--no-audit", "--no-fund", "--save-exact", ...packages],
-    { stdio: ["ignore", "pipe", "pipe"] },
-  );
-  return createRequire(pkgJson);
-};
-
-let render: RenderFn;
 let mermaid: MermaidApi;
 
 before(async () => {
-  const pele = install("test-lean-pele-1.9.0", "pele", "pele@1.9.0");
-  ({ render } = await import(pathToFileURL(pele.resolve("pele")).href));
-
-  const parser = install(
-    "test-lean-mermaid-11.16.0",
-    "mermaid",
-    "mermaid@11.16.0",
-    "jsdom@26.1.0",
-  );
-  const { window } = new (parser("jsdom").JSDOM)("");
+  const { window } = new JSDOM("");
   Object.assign(globalThis, { window, document: window.document, DOMParser: window.DOMParser });
-  mermaid = (await import(pathToFileURL(parser.resolve("mermaid")).href)).default;
+  mermaid = (await import("mermaid")).default;
 });
 
 const chartFiles: string[] = [];

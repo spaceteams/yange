@@ -20,4 +20,4 @@ We will acknowledge receipt when possible and coordinate disclosure after a fix 
 
 ## Scope notes
 
-This repository is a Codex plugin of skills, hooks, and local helper scripts. It does not ship a network service. Reports about third-party tools invoked by user-directed workflows (for example `git`, `gh`, or Bun) should be filed with those projects unless the vulnerability is in this repository's wrapping code or instructions.
+This repository is a Codex plugin of skills, hooks, and local helper scripts. It does not ship a network service. Reports about third-party tools invoked by user-directed workflows (for example `git`, `gh`, or pnpm) should be filed with those projects unless the vulnerability is in this repository's wrapping code or instructions.

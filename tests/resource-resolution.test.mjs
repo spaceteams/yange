@@ -15,14 +15,14 @@ test("skill resources resolve from an installed cache-like copy", async (context
   const installed = path.join(temporary, "yange", "0.5.0");
   await fs.cp(root, installed, {
     recursive: true,
-    filter: (source) => !source.split(path.sep).includes(".git"),
+    filter: (source) => !source.split(path.sep).some((part) => part === ".git" || part === "node_modules"),
   });
 
-  const report = await validatePlugin(installed, { probeBun: true });
+  const report = await validatePlugin(installed, { probePnpm: true });
   assert.deepEqual(report.errors, []);
   assert.equal(report.inventory.discovered, report.inventory.expected);
-  assert.match(report.capabilities.bun.status, /^(available|unavailable)$/);
-  assert.equal(typeof report.capabilities.bun.detail, "string");
+  assert.match(report.capabilities.pnpm.status, /^(available|unavailable)$/);
+  assert.equal(typeof report.capabilities.pnpm.detail, "string");
 });
 
 test("a missing installed resource fails with its owning skill", async (context) => {
@@ -30,10 +30,10 @@ test("a missing installed resource fails with its owning skill", async (context)
   context.after(() => fs.rm(temporary, { recursive: true, force: true }));
   await fs.cp(root, temporary, {
     recursive: true,
-    filter: (source) => !source.split(path.sep).includes(".git"),
+    filter: (source) => !source.split(path.sep).some((part) => part === ".git" || part === "node_modules"),
   });
   await fs.rm(path.join(temporary, "skills/yange-mode/worker.md"));
 
-  const report = await validatePlugin(temporary, { probeBun: false });
+  const report = await validatePlugin(temporary, { probePnpm: false });
   assert.match(report.errors.join("\n"), /yange-mode.*worker\.md/);
 });
