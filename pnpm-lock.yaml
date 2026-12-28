@@ -201,8 +201,8 @@ importers:
         specifier: 11.16.0
         version: 11.16.0
       pele:
-        specifier: 1.9.0
-        version: 1.9.0
+        specifier: 1.13.0
+        version: 1.13.0
 
   skills/yange-mode/scripts:
     dependencies:
@@ -940,8 +940,8 @@ packages:
   path-data-parser@0.1.0:
     resolution: {integrity: sha512-NOnmBpt5Y2RWbuv0LMzsayp3lVylAHLPUTut412ZA3l+C4uw4ZVkQbjShYCQ8TCpUMdPapr4YjUqLYD6v68j+w==}
 
-  pele@1.9.0:
-    resolution: {integrity: sha512-KUmBt7P5JduVKQaP6FKfXiRgH3LBVIKsmdgPJZU7jD3ye6F+Z8fbms+OjivE7rWY09Qx+5X65VKe/9ywKFJ9Sw==}
+  pele@1.13.0:
+    resolution: {integrity: sha512-Ie8UKY9x00MsuR3jO6AzUwzK2Z6MIV3Tf4EDdITiuk8Uaz8K7g0R082WqsqNaSU8DdgkrRvZThzhit83mi/uiw==}
     engines: {node: '>=20'}
 
   points-on-curve@0.2.0:
@@ -1860,7 +1860,7 @@ snapshots:
 
   path-data-parser@0.1.0: {}
 
-  pele@1.9.0: {}
+  pele@1.13.0: {}
 
   points-on-curve@0.2.0: {}
 
