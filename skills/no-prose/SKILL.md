@@ -5,7 +5,7 @@ description: "Audit agent-facing prose, replace enforceable rules with checks, a
 
 # No prose
 
-Follow the [Codex runtime contract](../poteto-mode/references/codex-agent-runtime.md) for authority, isolation, delegation, and evidence. Inventory the files the user names, or scan the project for an explicitly requested repository-wide audit. A request for an audit alone calls for findings and proposed changes. Apply edits and run experiments only within the authority the task grants.
+Follow the [Codex runtime contract](../yange-mode/references/codex-agent-runtime.md) for authority, isolation, delegation, and evidence. Inventory the files the user names, or scan the project for an explicitly requested repository-wide audit. A request for an audit alone calls for findings and proposed changes. Apply edits and run experiments only within the authority the task grants.
 
 ## Inventory and enforce
 
@@ -15,7 +15,7 @@ Follow the [Codex runtime contract](../poteto-mode/references/codex-agent-runtim
 
 ## Measure the remaining prose
 
-For material changes to guidance, follow the [Eval playbook](../poteto-mode/playbooks/eval.md). Pick one or two representative tasks with objective checks and stress probes. Before running, set a minimum benefit for the extra text and specify which probes must still pass.
+For material changes to guidance, follow the [Eval playbook](../yange-mode/playbooks/eval.md). Pick one or two representative tasks with objective checks and stress probes. Before running, set a minimum benefit for the extra text and specify which probes must still pass.
 
 - Compare the current guidance, domain-only guidance, and minimal root instructions. Use three fresh, isolated runs per condition when possible, using the same starting code, prompts, and model settings. Change only the instructions under test.
 - Inspect supported task history or captured tool receipts for actual file opens and reads across conditions, including access to history or sibling runs. If the evidence cannot establish isolation or adherence, report the gap and leave the affected prose in place.

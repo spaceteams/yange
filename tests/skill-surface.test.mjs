@@ -40,7 +40,7 @@ test("capacity fallback is deterministic and never drops a skill", async () => {
 
 test("capacity results are computed from the plugin identity and discovered records", () => {
   const overLimitName = "x".repeat(65);
-  const report = assessSkillCapacity("pstack-for-codex", [
+  const report = assessSkillCapacity("yange", [
     { directory: "long-upstream-name", name: "short-name" },
     { directory: overLimitName, name: overLimitName },
   ]);

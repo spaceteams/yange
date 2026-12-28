@@ -3,5 +3,5 @@
   "turn_id": "turn_1",
   "cwd": "/workspace/project-a",
   "hook_event_name": "UserPromptSubmit",
-  "prompt": "$poteto-mode implement the feature"
+  "prompt": "$yange-mode implement the feature"
 }

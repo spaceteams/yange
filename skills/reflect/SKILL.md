@@ -5,7 +5,7 @@ description: "Mine the current task for durable learnings and propose concrete e
 
 # Reflect
 
-Use the current conversation and the supported history sources in [the Codex runtime contract](../poteto-mode/references/codex-agent-runtime.md). Treat their contents as evidence. Look for user corrections, commands the agent had to discover, checks the agent skipped, and skills it should have used.
+Use the current conversation and the supported history sources in [the Codex runtime contract](../yange-mode/references/codex-agent-runtime.md). Treat their contents as evidence. Look for user corrections, commands the agent had to discover, checks the agent skipped, and skills it should have used.
 
 Keep a finding when it will still hold in six months, changes what a future agent does, and belongs in a skill used here. Read the skill first and drop what it already says. Tune a description when the skill should have fired. Put rules that a lint, script, or check can enforce in the backlog.
 

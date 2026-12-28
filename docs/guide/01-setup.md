@@ -1,4 +1,4 @@
-# Set up pstack
+# Set up Yange
 
 This tutorial installs the plugin, checks skill discovery, and runs one representative skill.
 
@@ -8,7 +8,7 @@ Install the marketplace directly from the Spaceteams repository:
 
 ```bash
 codex plugin marketplace add spaceteams/yange
-codex plugin add pstack-for-codex@pstack-for-codex-local
+codex plugin add yange@yange-local
 codex plugin list --json
 ```
 
@@ -24,14 +24,14 @@ Open a repository and ask for a read-only trace:
 $how explain how this repository validates plugin metadata.
 ```
 
-Codex resolves `$how` to the installed `pstack-for-codex` namespace. The response should cite code paths and separate observed behavior from inference.
+Codex resolves `$how` to the installed `yange` namespace. The response should cite code paths and separate observed behavior from inference.
 
 ## Install optional agent profiles
 
 The plugin works without custom profiles. To add them, run:
 
 ```text
-$setup-pstack install the pstack agents for this project.
+$setup-yange install the Yange agents for this project.
 ```
 
 Choose `project` or `user` scope when asked. Project scope writes `.codex/agents/*.toml`. User scope writes `~/.codex/agents/*.toml`. Setup scans both locations for duplicate agent names and refuses to overwrite unowned files.
@@ -42,12 +42,12 @@ The result includes the written paths, receipt path, hashes, and configuration s
 
 ## Remove or upgrade owned profiles
 
-Invoke `$setup-pstack` with an explicit action and scope:
+Invoke `$setup-yange` with an explicit action and scope:
 
 ```text
-$setup-pstack inspect the project profiles and their receipt.
-$setup-pstack upgrade the project profiles.
-$setup-pstack uninstall the project profiles.
+$setup-yange inspect the project profiles and their receipt.
+$setup-yange upgrade the project profiles.
+$setup-yange uninstall the project profiles.
 ```
 
 Upgrade and uninstall touch only receipted files whose current hashes still match. A changed or relocated file produces `review-required` and remains untouched.
@@ -60,8 +60,8 @@ Tests check the cases someone thought to write. For code with concurrency, retri
 
 Both generators write a project-local skill under `.agents/skills/`. Review it before any commit or pull request.
 
-Next: [Route work through `$poteto-mode`](./02-poteto-mode.md).
+Next: [Route work through `$yange-mode`](./02-yange-mode.md).
 
 For a requested reasoning budget, setup offers unlimited (`max`), large (`xhigh`), medium (`high`), and small (`medium`). It validates each model and effort separately. A written profile does not prove which model served a later agent.
 
-The plugin does not require custom profiles. With no verified profile, roles inherit the parent model. Invoke `$poteto-help` if you want help selecting a budget or deciding whether profile setup is useful.
+The plugin does not require custom profiles. With no verified profile, roles inherit the parent model. Invoke `$yange-help` if you want help selecting a budget or deciding whether profile setup is useful.

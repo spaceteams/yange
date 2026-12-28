@@ -1,4 +1,4 @@
-schema: pstack-skill-behavior/v1
+schema: yange-skill-behavior/v1
 authority: read only within the current project and user-requested task scope
 cases:
   - id: task-api

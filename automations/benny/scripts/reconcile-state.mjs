@@ -12,8 +12,8 @@ export const EFFECT_SCHEMA_VERSION = 1;
 export const TERMINAL_REPORT_STATES = new Set(["reconciled", "dead-lettered"]);
 export const EFFECT_TYPES = new Set(["tracker-upsert", "thread-verdict", "evidence-post", "branch-create", "draft-pr"]);
 export const AUTOMATIONS = Object.freeze([
-  { key: "triage", name: "pstack-benny-triage", schedule: "every 5 minutes", status: "PAUSED" },
-  { key: "reproduce", name: "pstack-benny-reproduce", schedule: "every 5 minutes", status: "PAUSED" },
+  { key: "triage", name: "yange-benny-triage", schedule: "every 5 minutes", status: "PAUSED" },
+  { key: "reproduce", name: "yange-benny-reproduce", schedule: "every 5 minutes", status: "PAUSED" },
 ]);
 
 const REQUIRED_CAPABILITIES = Object.freeze([

@@ -52,7 +52,7 @@ function classificationFor(upstreamPath) {
       classification: "replaced",
       derivedPath: ".codex-plugin/plugin.json",
       preservedInvariants: [
-        "pstack-for-codex identity and semantic version remain explicit",
+        "Yange identity and semantic version remain explicit",
         "the complete skill surface remains declared",
         "license and source attribution remain discoverable",
       ],
@@ -70,8 +70,8 @@ function classificationFor(upstreamPath) {
   if (upstreamPath === "agents/poteto-agent.md") {
     return {
       classification: "adapted",
-      derivedPath: "skills/poteto-mode/references/poteto-agent-prompt.md",
-      preservedInvariants: ["the Poteto persona remains scoped to Poteto work"],
+      derivedPath: "skills/yange-mode/references/yange-agent-prompt.md",
+      preservedInvariants: ["the Yange agent remains scoped to Yange Mode work"],
       validations: ["agent-template", "skill-behavior"],
     };
   }
@@ -108,7 +108,9 @@ function classificationFor(upstreamPath) {
   }
   return {
     classification: "adapted",
-    derivedPath: upstreamPath,
+    derivedPath: upstreamPath
+      .replace(/^skills\/poteto-(help|mode)\//u, "skills/yange-$1/")
+      .replace(/^docs\/guide\/02-poteto-mode\.md$/u, "docs/guide/02-yange-mode.md"),
     preservedInvariants: [invariant],
     validations: [validation],
   };

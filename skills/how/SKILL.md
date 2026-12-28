@@ -5,7 +5,7 @@ description: "Use for \"how does X work\", code walkthroughs before changing som
 
 # How
 
-Delegation and optional capabilities follow `../poteto-mode/references/codex-agent-runtime.md`.
+Delegation and optional capabilities follow `../yange-mode/references/codex-agent-runtime.md`.
 
 Explore the codebase to answer "how does X work?" questions.
 

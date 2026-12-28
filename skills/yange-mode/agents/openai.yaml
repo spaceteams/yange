@@ -1,0 +1,8 @@
+interface:
+  display_name: "Yange Mode"
+  short_description: "Guide engineering tasks through Yange playbooks and verification"
+  default_prompt: "$yange-mode"
+policy:
+  products:
+    - CODEX
+  allow_implicit_invocation: false

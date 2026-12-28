@@ -106,7 +106,7 @@ export async function validateManifest(root, manifest) {
   for (const field of Object.keys(manifest)) {
     if (!MANIFEST_FIELDS.has(field)) errors.push(`unsupported manifest field: ${field}`);
   }
-  if (manifest.name !== "pstack-for-codex") errors.push("manifest name must be pstack-for-codex");
+  if (manifest.name !== "yange") errors.push("manifest name must be yange");
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.version ?? "")) errors.push("manifest version must be semver");
   if (typeof manifest.description !== "string" || !manifest.description.trim()) errors.push("manifest description is required");
   if (manifest.skills !== "./skills/") errors.push("skills path must be ./skills/");
@@ -133,7 +133,7 @@ export async function validateMarketplace(root, marketplace) {
     return errors;
   }
   const entry = marketplace.plugins[0];
-  if (entry.name !== "pstack-for-codex") errors.push("marketplace plugin name must be pstack-for-codex");
+  if (entry.name !== "yange") errors.push("marketplace plugin name must be yange");
   if (entry.source?.source !== "local" || entry.source?.path !== "./") {
     errors.push("marketplace source must be the repo root (./)");
   }

@@ -1,6 +1,6 @@
 # Steer with principle names
 
-Poteto Mode reads an index of 24 engineering principles. Name one when the work drifts.
+Yange Mode reads an index of 24 engineering principles. Name one when the work drifts.
 
 ## Use a principle as a correction
 

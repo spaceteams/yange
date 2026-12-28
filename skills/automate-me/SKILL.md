@@ -5,7 +5,7 @@ description: "Use for \"automate me\", \"create/update/refresh my -mode skill\",
 
 # Automate me
 
-Delegation and optional capabilities follow `../poteto-mode/references/codex-agent-runtime.md`.
+Delegation and optional capabilities follow `../yange-mode/references/codex-agent-runtime.md`.
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
@@ -61,7 +61,7 @@ Group the combined signals into sections. Common ones (use only what applies):
 - **Process**: git worktrees, commits, PRs, review/merge tooling.
 - **Skills**: skill-authoring habits, fix-the-skill-first, proposing new skills.
 
-The **poteto-mode** skill shows the shape. Read it for granularity. Don't copy its content; the user's rules are not the same as poteto-mode's.
+The **yange-mode** skill shows the shape. Read it for granularity. Don't copy its content; the user's rules are not the same as yange-mode's.
 
 ### 4. Draft the skill
 
@@ -105,6 +105,6 @@ Run a description-optimization loop only if the skill's trigger accuracy turns o
 
 ## Reference files
 
-- The **poteto-mode** skill: example of the output shape.
+- The **yange-mode** skill: example of the output shape.
 - The **unslop** skill: prose discipline for every line.
 - the `skill-creator` skill: skill authoring process and writing guidelines.

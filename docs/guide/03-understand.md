@@ -38,7 +38,7 @@ $recall catch me up on the export retry work from the last seven days.
 
 `$recall` uses supported Codex task APIs within the active project. It checks the resulting history against current branches, files, issues, and pull requests. If task history is unavailable, it falls back to git and a user-supplied handoff digest. It never scrapes a private host store.
 
-To resume one known prior task, use the [session pickup playbook](../../skills/poteto-mode/playbooks/session-pickup.md). It treats old notes as evidence and verifies them against the current tree.
+To resume one known prior task, use the [session pickup playbook](../../skills/yange-mode/playbooks/session-pickup.md). It treats old notes as evidence and verifies them against the current tree.
 
 When you provide a long issue report or task transcript, ask the agent to restate the underlying problem in plain language. Correct the restatement before implementation if it changes the goal. [`$in-your-own-words`](../../skills/in-your-own-words/SKILL.md) asks for the restatement alone, with no playbook.
 

@@ -1,11 +1,11 @@
 {
-  "name": "pstack-for-codex-local",
+  "name": "yange-local",
   "interface": {
     "displayName": "Yange by Spaceteams"
   },
   "plugins": [
     {
-      "name": "pstack-for-codex",
+      "name": "yange",
       "source": {
         "source": "local",
         "path": "./"

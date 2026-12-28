@@ -10,16 +10,17 @@ Run `node scripts/validate-plugin.mjs` and the affected tests. Local changes nee
 
 ## Pick changes from the weekly report
 
-1. Open the private **Yange pstack review** page from the Paradev run. Each heading links to a pinned upstream diff. The original mapping is a hint. A local file may have moved or been retired.
-2. Choose **Port** to adapt an edit or **Skip** to dismiss that exact edit. **Later** keeps it in the next report. A rename appears as a deletion and an addition. Inspect both sides together.
+1. Open the private **Yange pstack review** page from the Paradev run. Select a file in the index. Switch between **Split** and **Unified** to compare the file with the commit's first parent. Choose **Collapse all** to scan just the recommendations and decisions. Each heading links to the full upstream commit. The original mapping is a hint. A local file may have moved or been retired.
+2. Every file starts on **Port**, even when the recommendation differs. Choose **Skip** to dismiss that exact edit or **Later** to leave it pending. A rename appears as a deletion and an addition. Inspect both sides together.
 3. Click **Copy request** and paste it into a Yange chat. Narrow the request for a mixed file, for example, "Take only the reframe recipe." The page has no write access. Reloading discards unsubmitted choices.
 4. Review the local diff before merging. Scheduled reviews use the decisions on Yange's default branch.
 
 ## Run the review locally
 
-Run these commands from the repository root with Git and Node.js. Open the resulting HTML file in your browser.
+Run these commands from the repository root with Git and Node.js. Install the locked dependencies once for [Pierre Diffs](https://www.npmjs.com/package/@pierre/diffs). The HTML file includes both diff layouts and works offline. Binary files, unusually large patches and unsupported formats show a plain diff or a pointer to the full commit.
 
 ```bash
+npm ci --ignore-scripts --no-audit --no-fund
 review_dir=$(mktemp -d)
 node scripts/review-upstream.mjs --html > "$review_dir/review.html"
 echo "$review_dir/review.html"
@@ -86,7 +87,7 @@ paradev automations run "$id"
 paradev automations logs "$id"
 ```
 
-The prompt can read a pinned local commit during initial setup before the files reach main. Once the tools and ledger exist in the run's checkout, the automation uses them directly. A missing bootstrap commit stops the run.
+Each run extracts the review files from the Yange checkout's HEAD and installs the locked dependencies in a temporary directory. The run leaves the checkout untouched.
 
 ## Verify the original import
 

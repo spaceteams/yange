@@ -31,6 +31,9 @@ function fixture(t) {
   write("compatibility/pstack-map.json", { entries: [{ upstreamPath: "a", derivedPath: "local" }] });
   write("local", "Spaceteams edit");
   write("upstream-decisions.json", []);
+  const template = "automations/pstack-review/report.html";
+  mkdirSync(join(cwd, "automations/pstack-review"), { recursive: true });
+  copyFileSync(new URL("../" + template, import.meta.url), join(cwd, template));
   return { cwd, git, write, commit, base, run };
 }
 
@@ -82,13 +85,49 @@ test("incomplete, duplicate and unrelated decisions cannot silently hide a chang
   assert.deepEqual(JSON.parse(run()).changes, []);
 });
 
-test("report treats upstream text and agent notes as data", (t) => {
+test("HTML isolates literal paths and shows only the selected first-parent edit", (t) => {
+  const { write, commit, run } = fixture(t);
+  write("plugins/pstack/[a] file", "first");
+  write("plugins/pstack/a file", "unrelated");
+  commit("add files");
+  write("plugins/pstack/[a] file", "second");
+  write("plugins/pstack/a file", "sibling");
+  const head = commit("edit files");
+  write("plugins/pstack/[a] file", "later");
+  commit("another edit");
+  const html = run("--html", "--head", head);
+  const { changes } = JSON.parse(html.match(/id="data">(.+?)<\/script>/)[1]);
+  const edit = changes.find((item) => item.commit === head && item.path === "[a] file");
+  assert.match(edit.diff, /^diff --git /);
+  assert.match(edit.diff, /^-"first"$/m);
+  assert.match(edit.diff, /^\+"second"$/m);
+  assert.doesNotMatch(edit.diff, /unrelated|sibling|later/);
+  assert.ok(JSON.parse(run()).changes.every((item) => !("diff" in item)));
+});
+
+test("binary, non-UTF-8 and oversized files leave the rest of the report readable", (t) => {
   const { cwd, write, commit, run } = fixture(t);
-  const template = "automations/pstack-review/report.html";
-  mkdirSync(join(cwd, "automations/pstack-review"), { recursive: true });
-  copyFileSync(new URL("../" + template, import.meta.url), join(cwd, template));
-  const payload = "</script><script>alert(1)</script>";
-  write("plugins/pstack/a", "edit");
+  writeFileSync(join(cwd, "plugins/pstack/binary"), Buffer.from([0, 1]));
+  writeFileSync(join(cwd, "plugins/pstack/latin"), Buffer.from([0xff]));
+  write("plugins/pstack/large", "x".repeat(300_000));
+  write("plugins/pstack/small", "readable");
+  commit("mixed content");
+  const html = run("--html");
+  const { changes } = JSON.parse(html.match(/id="data">(.+?)<\/script>/)[1]);
+  const diffs = Object.fromEntries(changes.map(({ path, diff }) => [path, diff]));
+  assert.match(diffs.binary, /Binary files/);
+  assert.match(diffs.latin, /Non-UTF-8/);
+  assert.match(diffs.large, /exceeds/);
+  assert.match(diffs.small, /readable/);
+  const small = changes.findIndex((item) => item.path === "small");
+  const views = [...html.matchAll(/<template id="(diff-[^"]+)">/g)].map((match) => match[1]);
+  assert.deepEqual(views, [`diff-${small}-split`, `diff-${small}-unified`]);
+});
+
+test("report treats upstream text and agent notes as data", (t) => {
+  const { write, commit, run } = fixture(t);
+  const payload = "</template></script><script>alert(1)</script><!--DIFF_TEMPLATES-->REPORT_DATA";
+  write("plugins/pstack/a", payload);
   const sha = commit(payload);
   write("notes.json", {});
   assert.throws(() => run("--html", "--notes", "notes.json"), /Missing note/);
@@ -98,4 +137,12 @@ test("report treats upstream text and agent notes as data", (t) => {
   const data = JSON.parse(html.match(/id="data">(.+?)<\/script>/)[1]);
   assert.equal(data.changes[0].note, payload);
   assert.equal(data.changes[0].subject, payload);
+  assert.ok(data.changes[0].diff.includes(payload));
+  for (const style of ["split", "unified"]) {
+    const view = html.split(`<template id="diff-0-${style}">`)[1]?.split("</template>")[0];
+    assert.match(view, style === "split" ? /data-diff-type="split"/ : /data-unified/);
+    assert.match(view, /data-line-number-content/);
+    assert.match(view, /REPORT_DATA/);
+    assert.doesNotMatch(view, /<script|<!--DIFF_TEMPLATES-->/);
+  }
 });

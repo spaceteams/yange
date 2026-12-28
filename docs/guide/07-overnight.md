@@ -9,7 +9,7 @@ An overnight request changes the lifecycle of a task. It does not expand authori
 Name the goal, finish condition, checkout, allowed writes, and stop condition:
 
 ```text
-$poteto-mode keep working overnight in a fresh worktree from <base>. Migrate every caller to the new parser. Done means the old-call scan is empty and the full test suite passes. Do not push, open a pull request, or merge. Stop on an external credential or product decision.
+$yange-mode keep working overnight in a fresh worktree from <base>. Migrate every caller to the new parser. Done means the old-call scan is empty and the full test suite passes. Do not push, open a pull request, or merge. Stop on an external credential or product decision.
 ```
 
 The worktree keeps the run separate from other checkouts. A decision log makes the morning review shorter:
@@ -44,9 +44,9 @@ If the run cannot reach the finish condition after repeated evidence-based attem
 
 ## Scale to a queue or a program
 
-For a queue rather than one task, the [Autopilot-full](../../skills/poteto-mode/playbooks/autopilot-full.md) playbook gives each independent pull request one owner, and no owner merges on its own verdict. A swarm of fresh verifiers checks each code-ready head. A later rebase or minor fix gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. The clean verdict must match the merge-ready patch. Authorized hourly heartbeats append the queue log each tick and message only when state changes.
+For a queue rather than one task, the [Autopilot-full](../../skills/yange-mode/playbooks/autopilot-full.md) playbook gives each independent pull request one owner, and no owner merges on its own verdict. A swarm of fresh verifiers checks each code-ready head. A later rebase or minor fix gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. The clean verdict must match the merge-ready patch. Authorized hourly heartbeats append the queue log each tick and message only when state changes.
 
-[Autopilot-stack](../../skills/poteto-mode/playbooks/autopilot-stack.md) is Autopilot-full without the merge. It leaves verified pull requests, each with its verdict, for you to review and land, and it stacks a pull request only on one it builds on. [Orchestrate](../../skills/poteto-mode/playbooks/orchestrate.md) is for a multi-day program under one standing coordinator task. The coordinator decides which agent does each piece of work, checks what each one produces, and never writes code itself. If one agent could finish the work in a session, the playbook routes you back to the overnight contract above.
+[Autopilot-stack](../../skills/yange-mode/playbooks/autopilot-stack.md) is Autopilot-full without the merge. It leaves verified pull requests, each with its verdict, for you to review and land, and it stacks a pull request only on one it builds on. [Orchestrate](../../skills/yange-mode/playbooks/orchestrate.md) is for a multi-day program under one standing coordinator task. The coordinator decides which agent does each piece of work, checks what each one produces, and never writes code itself. If one agent could finish the work in a session, the playbook routes you back to the overnight contract above.
 
 Each of these playbooks needs explicit authority for every push, pull request, and merge it performs. An overnight request alone does not grant it.
 

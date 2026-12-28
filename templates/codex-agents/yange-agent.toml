@@ -1,0 +1,6 @@
+name = "yange-agent"
+description = "Yange Mode delegate for deliberate engineering workflows. Use one per parent task and continue it rather than spawning siblings."
+{{MODEL_CONFIG}}
+developer_instructions = """
+{{PROMPT}}
+"""

@@ -4,12 +4,12 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { installAgents, scanAgentNames } from "../skills/setup-pstack/scripts/manage-agents.mjs";
+import { installAgents, scanAgentNames } from "../skills/setup-yange/scripts/manage-agents.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 async function fixture(t) {
-  const temporary = await fs.mkdtemp(path.join(process.env.TMPDIR ?? "/tmp", "pstack-agents-"));
+  const temporary = await fs.mkdtemp(path.join(process.env.TMPDIR ?? "/tmp", "yange-agents-"));
   t.after(() => fs.rm(temporary, { recursive: true, force: true }));
   const projectRoot = path.join(temporary, "project");
   const userHome = path.join(temporary, "home");
@@ -22,9 +22,9 @@ test("portable prompt assets replace the legacy top-level personas", async () =>
   await assert.rejects(fs.stat(path.join(root, "agents/poteto-agent.md")), { code: "ENOENT" });
   await assert.rejects(fs.stat(path.join(root, "agents/comment-sicko.md")), { code: "ENOENT" });
 
-  const poteto = await fs.readFile(path.join(root, "skills/poteto-mode/references/poteto-agent-prompt.md"), "utf8");
+  const modePrompt = await fs.readFile(path.join(root, "skills/yange-mode/references/yange-agent-prompt.md"), "utf8");
   const comments = await fs.readFile(path.join(root, "skills/no-comments/references/comment-sicko-prompt.md"), "utf8");
-  assert.match(poteto, /Read the `poteto-mode` skill's `SKILL\.md` in full/);
+  assert.match(modePrompt, /Read the `yange-mode` skill's `SKILL\.md` in full/);
   assert.match(comments, /Yes\.\.\. Ha ha ha\.\.\. Yes!/);
 });
 
@@ -35,15 +35,15 @@ test("project-scoped templates render supported Codex agent TOML", async (t) => 
   assert.equal(result.status, "installed");
   assert.equal(result.files.length, 2);
   for (const file of result.files) {
-    assert.match(file.path, /^\.codex\/agents\/pstack-/);
+    assert.match(file.path, /^\.codex\/agents\/yange-/);
     const content = await fs.readFile(path.join(projectRoot, file.path), "utf8");
-    assert.match(content, /^name = "pstack-/m);
+    assert.match(content, /^name = "yange-/m);
     assert.match(content, /^description = /m);
     assert.match(content, /^developer_instructions = """/m);
     assert.doesNotMatch(content, /\{\{PROMPT\}\}/);
   }
   const commentProfile = await fs.readFile(
-    path.join(projectRoot, ".codex/agents/pstack-comment-sicko.toml"),
+    path.join(projectRoot, ".codex/agents/yange-comment-sicko.toml"),
     "utf8",
   );
   assert.match(commentProfile, /^sandbox_mode = "read-only"$/m);
@@ -66,15 +66,15 @@ test("duplicate TOML names are detected across project and user layers regardles
   );
 });
 
-test("an existing differently named file with a pstack agent name is never overwritten", async (t) => {
+test("an existing differently named file with a Yange agent name is never overwritten", async (t) => {
   const { projectRoot, userHome } = await fixture(t);
   await fs.mkdir(path.join(userHome, ".codex/agents"), { recursive: true });
   const unrelated = path.join(userHome, ".codex/agents/my-local-agent.toml");
-  await fs.writeFile(unrelated, 'name = "pstack-poteto-agent"\ndeveloper_instructions = "mine"\n');
+  await fs.writeFile(unrelated, 'name = "yange-agent"\ndeveloper_instructions = "mine"\n');
 
   await assert.rejects(
     installAgents({ pluginRoot: root, projectRoot, userHome, scope: "project" }),
-    /custom-agent name "pstack-poteto-agent" is already owned by/,
+    /custom-agent name "yange-agent" is already owned by/,
   );
   assert.match(await fs.readFile(unrelated, "utf8"), /mine/);
 });
@@ -87,16 +87,16 @@ test("a model pair is rendered only after the observable list validates it", asy
     projectRoot,
     userHome,
     scope: "project",
-    profile: { "pstack-poteto-agent": requested },
+    profile: { "yange-agent": requested },
     observableModels: [{ slug: "gpt-5.6-sol", reasoning_efforts: ["high"] }],
   });
   const content = await fs.readFile(
-    path.join(projectRoot, ".codex/agents/pstack-poteto-agent.toml"),
+    path.join(projectRoot, ".codex/agents/yange-agent.toml"),
     "utf8",
   );
   assert.match(content, /^model = "gpt-5\.6-sol"$/m);
   assert.match(content, /^model_reasoning_effort = "high"$/m);
-  const policy = result.files.find((file) => file.path.endsWith("pstack-poteto-agent.toml")).model_policy;
+  const policy = result.files.find((file) => file.path.endsWith("yange-agent.toml")).model_policy;
   assert.equal(policy.status, "verified-explicit");
   assert.deepEqual(policy.resolved, requested);
 });

@@ -5,7 +5,7 @@ description: "Find the mistakes agents keep repeating in this repo and make each
 
 # Correct
 
-Authority, external writes, and supported history access follow `../poteto-mode/references/codex-agent-runtime.md`. A user correction does not authorize a repository-wide sweep. Apply the local fix within scope; run the wider recurrence audit when requested.
+Authority, external writes, and supported history access follow `../yange-mode/references/codex-agent-runtime.md`. A user correction does not authorize a repository-wide sweep. Apply the local fix within scope; run the wider recurrence audit when requested.
 
 The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
 

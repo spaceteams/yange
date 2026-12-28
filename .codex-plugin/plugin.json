@@ -1,7 +1,7 @@
 {
-  "name": "pstack-for-codex",
+  "name": "yange",
   "version": "0.6.0",
-  "description": "Codex-native engineering workflows derived from pstack. Skills remain explicit-only so users retain workflow and authority control.",
+  "description": "Codex skills for building and maintaining Spaceteams' systems. Every skill requires explicit invocation.",
   "author": {
     "name": "Spaceteams"
   },
@@ -9,17 +9,17 @@
   "repository": "https://github.com/spaceteams/yange",
   "license": "MIT",
   "keywords": [
-    "pstack",
+    "yange",
     "codex",
     "engineering-workflows",
-    "poteto-mode",
+    "yange-mode",
     "principles"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Yange",
     "shortDescription": "Codex engineering workflows",
-    "longDescription": "A Codex-native derivative of pstack for deliberate planning, implementation, review, verification, and orchestration. Every skill is explicit-only so workflow selection remains under user control.",
+    "longDescription": "Yange gives Spaceteams Codex workflows for planning, implementing, reviewing, and verifying changes to its systems. Every skill requires explicit invocation.",
     "developerName": "Spaceteams",
     "websiteURL": "https://github.com/spaceteams/yange",
     "category": "Developer Tools",
@@ -29,7 +29,7 @@
       "Review and verify changes"
     ],
     "defaultPrompt": [
-      "Use $poteto-mode for this engineering task.",
+      "Use $yange-mode for this engineering task.",
       "Use $architect to design this change before implementation.",
       "Use $blast-radius to assess what this change could break."
     ]

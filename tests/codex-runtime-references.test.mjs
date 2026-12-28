@@ -25,11 +25,11 @@ const FORBIDDEN_RUNTIME_PATTERNS = [
 // These are external GitHub review identities accepted as untrusted input, not
 // host-runtime dependencies. Keep the list narrow and explicit.
 const LEGACY_REVIEW_AUTHOR_ALLOWLIST = new Map([
-  ["poteto-mode/references/bugbot-triage.md", [/\bBugbot\b/g]],
-  ["poteto-mode/playbooks/babysit.md", [/\bBugbot\b/g, /\bbugbot\b/g]],
-  ["poteto-mode/playbooks/autopilot-full.md", [/\bBugbot\b/g]],
-  ["poteto-mode/playbooks/autopilot-stack.md", [/\bBugbot\b/g]],
-  ["poteto-mode/playbooks/multi-phase-plan.md", [/\bBugbot\b/g]],
+  ["yange-mode/references/bugbot-triage.md", [/\bBugbot\b/g]],
+  ["yange-mode/playbooks/babysit.md", [/\bBugbot\b/g, /\bbugbot\b/g]],
+  ["yange-mode/playbooks/autopilot-full.md", [/\bBugbot\b/g]],
+  ["yange-mode/playbooks/autopilot-stack.md", [/\bBugbot\b/g]],
+  ["yange-mode/playbooks/multi-phase-plan.md", [/\bBugbot\b/g]],
 ]);
 
 async function markdownFiles(directory) {
@@ -79,7 +79,7 @@ test("representative behavior fixtures declare authority, fallback, and proof", 
 });
 
 test("all playbooks and orchestrated skills cite the runtime contract", async () => {
-  const playbookRoot = path.join(skillsRoot, "poteto-mode", "playbooks");
+  const playbookRoot = path.join(skillsRoot, "yange-mode", "playbooks");
   for (const file of await markdownFiles(playbookRoot)) {
     assert.match(await fs.readFile(file, "utf8"), /codex-agent-runtime\.md/, path.relative(root, file));
   }
