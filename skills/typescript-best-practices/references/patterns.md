@@ -4,18 +4,16 @@ Code examples for each rule in `SKILL.md`. The underlying principles are languag
 
 ## Branded types
 
-Brand primitives so they can't be mixed up. Validate once at creation; downstream code trusts the type.
+Brand primitives so they can't be mixed up. Validate once at creation; downstream code trusts the type. Use the standard schema library of the project to define them:
 
 ```ts
-type AgentId = string & { readonly __brand: "AgentId" };
+import { v } from "valibot";
 
-function isAgentId(input: string): input is AgentId {
-  return isUUID(input);
-}
+const AgentIdSchema = v.pipe(v.string(), v.uuid(), v.brand("AgentId"));
+type AgentId = v.InferOutput<typeof AgentIdSchema>;
 
 function parseAgentId(input: string): AgentId {
-  if (!isAgentId(input)) throw new Error(`Invalid agent id: ${input}`);
-  return input;
+  return v.parse(AgentId, input)
 }
 
 function focusAgent(id: AgentId): void {
@@ -27,7 +25,7 @@ Match the `readonly __brand: 'X'` shape; don't invent a new convention.
 
 ## Discriminated unions
 
-If a bug forces the question "wait, can this combination actually happen?", the type is too loose. Model variants with a literal discriminant: every variant shares the field name and each variant's value is unique, so impossible combos can't be represented.
+If a bug forces the question "wait, can this combination actually happen?", the type is too loose. Model variants with a literal discriminant: every variant shares the field name and each variant's value is unique, so impossible states can't be represented.
 
 ```ts
 // Don't. Boolean + optionals lets contradictory states exist.
@@ -38,6 +36,21 @@ type DiffState =
   | { kind: "loading" }
   | { kind: "ready"; diff: GitDiff }
   | { kind: "error"; error: string };
+
+// Best in domain code: Use the standard schema library of the project.
+const DiffStateSchema = v.variant("kind", [
+  v.object({
+    type: v.literal("loading"),
+  }),
+  v.object({
+    type: v.literal("ready"),
+    diff: v.object(...)
+  }),
+  v.object({
+    type: v.literal("error"),
+    error: v.string(),
+  }),
+])
 ```
 
 Pick one discriminant name (`kind`, `type`, `tag`) and stick to it.
@@ -127,16 +140,60 @@ function handle(input: unknown) {
     // narrowed; compiler verifies access
   }
 }
+
+// Best in domain code: Use the standard schema library of the project
+function handle(input: unknown) {
+  if (v.safeParse(Schema, input).success) {
+    // narrowed; compiler verifies access
+  }
+}
 ```
 
 External sources include RPC payloads, `JSON.parse`, `postMessage`, IPC, file contents, environment variables, database results.
+
+## `Result<T, E>` over `throw`
+
+A function that throws is a potential runtime crash if not caught properly. Encode possible failure into meaningful custom errors.
+
+```ts
+// Don't
+function handle(input: unknown) {
+  if (input == null) {
+    throw new Error("Can't handle null")
+  }
+}
+
+// Do
+type Result<T, E> = { kind: "ok", value: T } | { kind: "error", error: E}
+
+function handle(input: unknown): Result<void, string> {
+  if (input == null) {
+    return { kind: "error", error: "Can't handle null" }
+  }
+}
+
+// Best: Use the result library of the project
+import { Result } from "@praha/byethrow";
+import { ErrorFactory } from "@praha/error-factory";
+
+class NullError extends ErrorFactory({
+  name: "NullError",
+  message: "Can't handle null",
+}) {}
+
+function handle(input: unknown): Result.Result<void, NullError> {
+  if (input == null) {
+    return Result.fail(new NullError())
+  }
+}
+```
 
 ## No `as` casts
 
 Every `as` is a potential runtime crash. Cast only after the type system has verified the claim.
 
 ```ts
-import { z } from "zod";
+import { v } from "valibot";
 
 // Don't
 const user = data as User;
@@ -147,8 +204,8 @@ function isUser(data: unknown): data is User {
 }
 
 // Do
-const userSchema = z.object({ id: z.string(), name: z.string() });
-type User = z.infer<typeof userSchema>;
+const userSchema = v.object({ id: v.string(), name: v.string() });
+type User = v.InferOutput<typeof userSchema>;
 
 function parseUser(data: unknown): User {
   return userSchema.parse(data);
